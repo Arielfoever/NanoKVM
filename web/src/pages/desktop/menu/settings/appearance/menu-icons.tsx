@@ -8,6 +8,7 @@ import {
   NetworkIcon,
   PowerIcon,
   TerminalSquareIcon,
+  VideoIcon,
   XIcon
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -40,6 +41,7 @@ export const MenuIcons = () => {
     { key: 'script', icon: <FileJsonIcon size={16} />, permission: 'terminal' },
     { key: 'wol', icon: <NetworkIcon size={16} />, permission: 'power' },
     { key: 'picoclaw', icon: <Robot size={16} />, permission: 'ai' },
+    { key: 'recorder', icon: <VideoIcon size={16} /> },
     { key: 'power', icon: <PowerIcon size={16} />, permission: 'power' },
     { key: 'fullscreen', icon: <MaximizeIcon size={16} />, label: 'fullscreen.toggle' },
     { key: 'collapse', icon: <XIcon size={16} />, label: 'menu.collapse' }

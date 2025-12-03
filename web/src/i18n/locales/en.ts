@@ -421,6 +421,11 @@ const en = {
       input: 'Please enter the MAC',
       ok: 'Ok'
     },
+    recorder: {
+      title: 'Screen Recorder',
+      toggleStart: 'Start Recording (https mode only)',
+      toggleStop: 'Stop Recording'
+    },
     download: {
       disabled:
         'The data partition is read-only while the target machine uses it: new images cannot be written, existing files can still be downloaded.',

@@ -404,6 +404,11 @@ const zh = {
       input: '请输入MAC地址',
       ok: '确定'
     },
+    recorder: {
+      title: '屏幕录制',
+      toggleStart: '开始屏幕录制（仅 https 模式）',
+      toggleStop: '停止屏幕录制'
+    },
     download: {
       disabled: '共享文件夹正被被控机使用，/data 当前只读：不能写入新镜像，已有文件仍可正常下载。',
       sha256: 'SHA-256（可选）',

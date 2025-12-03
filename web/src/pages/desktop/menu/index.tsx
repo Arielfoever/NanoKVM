@@ -27,6 +27,7 @@ import { Settings } from './settings';
 import { Storage } from './storage';
 import { Terminal } from './terminal';
 import { Wol } from './wol';
+import { Recorder } from './recorder';
 
 export const Menu = () => {
   const nodeRef = useRef<HTMLDivElement | null>(null);
@@ -132,6 +133,13 @@ export const Menu = () => {
               (canLibrary && isEnabled('storage')) ||
               (canTerminal && ['script', 'terminal'].some(isEnabled))) && (
               <Divider type="vertical" />
+            )}
+
+            {!menuDisabledItems.includes('recorder') && (
+              <>
+                <Recorder />
+                <Divider type="vertical" />
+              </>
             )}
 
             {canAi && isEnabled('picoclaw') && (
