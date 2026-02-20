@@ -35,8 +35,10 @@ create_default_data_partition() {
                 return 1
         }
 
+        # NTFS type gives the MBR ID 0x07 (Microsoft basic data), which is
+        # what exFAT uses and what hosts expect for a shared data disk.
         "$NANOKVM_PARTED" -s "$NANOKVM_DISK" unit s \
-                mkpart primary "${data_start}s" 100%
+                mkpart primary ntfs "${data_start}s" 100%
 }
 
 if [ "${1:-}" = "start" ]
@@ -57,8 +59,8 @@ then
                         then
                                 touch /etc/kvm.disk0
                                 sleep 1
-                                # resize data filesystem
-                                (mkfs.exfat /dev/mmcblk0p3) &
+                                # format data filesystem and set volume label
+                                (mkfs.exfat -L data /dev/mmcblk0p3) &
                                 sleep 1
                         else
                                 echo "data partition creation deferred" >&2
