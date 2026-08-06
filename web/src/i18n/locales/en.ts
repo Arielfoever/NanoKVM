@@ -159,6 +159,7 @@ const en = {
       dropdownFrench: 'French',
       dropdownRussian: 'Russian',
       dropdownJapanese: 'Japanese',
+      dropdownSpanish: 'Spanish',
       shortcut: {
         title: 'Shortcuts',
         custom: 'Custom',

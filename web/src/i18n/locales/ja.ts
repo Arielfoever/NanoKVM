@@ -160,6 +160,7 @@ const ja = {
       dropdownFrench: 'フランス語',
       dropdownRussian: 'ロシア語',
       dropdownJapanese: '日本語',
+      dropdownSpanish: 'スペイン語',
       shortcut: {
         title: 'ショートカット',
         custom: 'カスタム',
