@@ -7,6 +7,7 @@ import {
   MaximizeIcon,
   NetworkIcon,
   PowerIcon,
+  RefreshCwIcon,
   TerminalSquareIcon,
   VideoIcon,
   XIcon
@@ -43,6 +44,7 @@ export const MenuIcons = () => {
     { key: 'picoclaw', icon: <Robot size={16} />, permission: 'ai' },
     { key: 'recorder', icon: <VideoIcon size={16} /> },
     { key: 'power', icon: <PowerIcon size={16} />, permission: 'power' },
+    { key: 'reboot', icon: <RefreshCwIcon size={16} />, permission: 'device' },
     { key: 'fullscreen', icon: <MaximizeIcon size={16} />, label: 'fullscreen.toggle' },
     { key: 'collapse', icon: <XIcon size={16} />, label: 'menu.collapse' }
   ];

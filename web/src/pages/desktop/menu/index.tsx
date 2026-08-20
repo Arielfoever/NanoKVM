@@ -21,6 +21,7 @@ import { Mouse } from './mouse';
 import { Collapse, Expand } from './operations';
 import { Picoclaw } from './picoclaw';
 import { Power } from './power';
+import { Reboot } from './reboot';
 import { Screen } from './screen';
 import { Script } from './script';
 import { Settings } from './settings';
@@ -39,6 +40,7 @@ export const Menu = () => {
   const canTerminal = hasPermission('terminal');
   const canAi = hasPermission('ai');
   const canPower = hasPermission('power');
+  const canDevice = hasPermission('device');
 
   const menuDisabledItems = useAtomValue(menuDisabledItemsAtom);
   const menuCloseSignal = useAtomValue(menuCloseSignalAtom);
@@ -152,6 +154,13 @@ export const Menu = () => {
             {canPower && isEnabled('power') && (
               <>
                 <Power />
+                <Divider type="vertical" />
+              </>
+            )}
+
+            {canDevice && isEnabled('reboot') && (
+              <>
+                <Reboot />
                 <Divider type="vertical" />
               </>
             )}

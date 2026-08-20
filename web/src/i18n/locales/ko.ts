@@ -193,7 +193,8 @@ const ko = {
           activate: '키 활성화',
           input: '단축키를 눌러주세요...'
         }
-      }
+      },
+      dropdownJapanese: 'Japanese'
     },
     mouse: {
       title: '마우스',
@@ -436,6 +437,9 @@ const ko = {
       okBtn: '네',
       cancelBtn: '아니오'
     },
+    reboot: {
+      title: '재부팅'
+    },
     settings: {
       terminal: {
         sessionLimitHint: '최대 세션 수를 설정합니다. 0은 무제한입니다.',
@@ -507,8 +511,6 @@ const ko = {
         imageTip: 'NanoKVM 시스템 이미지 버전',
         deviceKey: '장치 키',
         community: '커뮤니티',
-        hostname: '호스트 이름',
-        hostnameUpdated: '호스트 이름이 업데이트되었습니다. 적용하려면 재부팅하세요.',
         ipType: {
           Wired: '유선',
           Wireless: '무선',
@@ -532,7 +534,17 @@ const ko = {
           keyboardLedStatus: '키보드 잠금 표시기',
           keyboardLedStatusDesc: '원격 컴퓨터의 Num Lock, Caps Lock, Scroll Lock 상태 표시',
           icons: '하위 메뉴 아이콘',
-          iconsDesc: '메뉴 바에 하위 메뉴 아이콘을 표시합니다'
+          iconsDesc: '메뉴 바에 하위 메뉴 아이콘을 표시합니다',
+          picoclawDisabled: 'PicoClaw is disabled — enable it in the PicoClaw settings first'
+        },
+        logo: {
+          title: 'Logo',
+          description: 'Login page logo + favicon (png/jpg/gif/ico, max 1 MiB)',
+          upload: 'Upload',
+          reset: 'Reset',
+          saved: 'Logo updated',
+          uploadFailed: 'Upload failed',
+          resetFailed: 'Reset failed'
         }
       },
       keyboardLedStatus: {
@@ -618,7 +630,28 @@ const ko = {
           '가상 디스크를 켜면 마운트된 이미지가 해제되고 진행 중인 이미지 다운로드/업로드도 중단됩니다. 계속하시겠습니까?',
         diskBreakDownload: '가상 디스크를 켜면 이미지 다운로드가 중단됩니다. 계속하시겠습니까?',
         attention: '주의',
-        updateFailed: '가상 장치를 업데이트하지 못했습니다'
+        updateFailed: '가상 장치를 업데이트하지 못했습니다',
+        identity: {
+          name: 'Hostname',
+          nameDesc: 'Network hostname (applies on reboot); independent from the USB identity',
+          saved: 'Saved'
+        },
+        usbIdentity: {
+          title: 'USB Identity',
+          description: 'Customize the VID/PID and descriptor strings the USB gadget reports to the host. These values override the legacy device identity defaults.',
+          tooltip: 'Some hosts key automated provisioning off the USB device identity. Changing these fields does not affect KVM functionality; NanoKVM identifies itself as a generic HID device by default.',
+          vendorId: 'Vendor ID',
+          productId: 'Product ID',
+          manufacturer: 'Manufacturer',
+          product: 'Product Name',
+          serial: 'Serial Number',
+          reset: 'Reset to Default',
+          applyNote: 'Changes re-enumerate the USB gadget on the host. Reset to Default removes the overrides and falls back to the legacy or factory values.',
+          invalidId: 'Vendor/Product ID must be 4 hex digits, e.g. 0x3346',
+          invalidString: 'Must be 0-32 printable ASCII characters',
+          saved: 'USB identity updated',
+          saveFailed: 'Failed to update USB identity'
+        }
       },
       network: {
         title: '네트워크',
@@ -686,6 +719,18 @@ const ko = {
           subnetMask: '서브넷 마스크',
           router: '라우터',
           none: '없음'
+        },
+        services: {
+          ssdpd: {
+            title: 'SSDP',
+            description: 'UPnP device discovery',
+            tip: 'Disabled by default'
+          },
+          dnsmasq: {
+            title: 'dnsmasq',
+            description: 'DHCP/DNS server',
+            tip: 'Disabled by default'
+          }
         }
       },
       tailscale: {
@@ -858,6 +903,28 @@ const ko = {
           adminAll: '관리자는 모든 권한을 가집니다',
           catalogFailed: '권한 목록을 불러오지 못했습니다. 창을 닫고 다시 시도하세요.'
         }
+      },
+      diagnostics: {
+        title: 'Diagnostics',
+        refresh: 'Refresh',
+        app: 'App version',
+        image: 'Image version',
+        hw: 'Hardware',
+        hdmiVersion: 'HDMI chip',
+        hostname: 'Hostname',
+        deviceKey: 'Device key',
+        previewUpdates: 'Preview updates',
+        fps: 'Video FPS',
+        state: 'Video state',
+        type: 'Video type',
+        resolution: 'Resolution',
+        hdmiSignal: 'HDMI signal',
+        processes: 'Processes',
+        running: 'running',
+        stopped: 'stopped',
+        firewall: 'Firewall (INPUT)',
+        yes: 'yes',
+        no: 'no'
       }
     },
     picoclaw: {
@@ -1032,7 +1099,21 @@ const ko = {
     },
     menu: {
       collapse: '메뉴 접기',
-      expand: '메뉴 펼치기'
+      expand: '메뉴 펼치기',
+      more: 'More',
+      less: 'Less',
+      files: 'Files',
+      ai: 'AI',
+      fullscreen: 'Full screen',
+      hide: 'Hide',
+      keyboardTools: 'Keys',
+      wol: 'WOL',
+      mobileControls: 'Console controls'
+    },
+    recorder: {
+      title: 'Screen Recorder',
+      toggleStart: 'Start Recording (https mode only)',
+      toggleStop: 'Stop Recording'
     }
   }
 };

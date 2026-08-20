@@ -201,7 +201,8 @@ const fr = {
           activate: 'Activer les touches',
           input: 'Veuillez appuyer sur le raccourci...'
         }
-      }
+      },
+      dropdownJapanese: 'Japanese'
     },
     mouse: {
       title: 'Souris',
@@ -453,6 +454,9 @@ const fr = {
       okBtn: 'Oui',
       cancelBtn: 'Non'
     },
+    reboot: {
+      title: 'Redémarrer'
+    },
     settings: {
       terminal: {
         sessionLimitHint: 'Définissez le nombre maximal de sessions ; 0 signifie illimité.',
@@ -524,8 +528,6 @@ const fr = {
         imageTip: "Version de l'image système NanoKVM",
         deviceKey: "Clé de l'appareil",
         community: 'Communauté',
-        hostname: "Nom d'hôte",
-        hostnameUpdated: "Nom d'hôte mis à jour. Redémarrez pour appliquer.",
         ipType: {
           Wired: 'Filaire',
           Wireless: 'Sans fil',
@@ -550,7 +552,17 @@ const fr = {
           keyboardLedStatusDesc:
             'Afficher l’état de Verr Num, Verr Maj et Arrêt défil du poste distant',
           icons: 'Icônes du sous-menu',
-          iconsDesc: 'Afficher les icônes des sous-menus dans la barre de menus'
+          iconsDesc: 'Afficher les icônes des sous-menus dans la barre de menus',
+          picoclawDisabled: 'PicoClaw is disabled — enable it in the PicoClaw settings first'
+        },
+        logo: {
+          title: 'Logo',
+          description: 'Login page logo + favicon (png/jpg/gif/ico, max 1 MiB)',
+          upload: 'Upload',
+          reset: 'Reset',
+          saved: 'Logo updated',
+          uploadFailed: 'Upload failed',
+          resetFailed: 'Reset failed'
         }
       },
       keyboardLedStatus: {
@@ -638,7 +650,28 @@ const fr = {
         diskBreakDownload:
           "Activer le disque virtuel interrompt le téléchargement d'images. Continuer ?",
         attention: 'Attention',
-        updateFailed: 'Échec de la mise à jour du périphérique virtuel'
+        updateFailed: 'Échec de la mise à jour du périphérique virtuel',
+        identity: {
+          name: 'Hostname',
+          nameDesc: 'Network hostname (applies on reboot); independent from the USB identity',
+          saved: 'Saved'
+        },
+        usbIdentity: {
+          title: 'USB Identity',
+          description: 'Customize the VID/PID and descriptor strings the USB gadget reports to the host. These values override the legacy device identity defaults.',
+          tooltip: 'Some hosts key automated provisioning off the USB device identity. Changing these fields does not affect KVM functionality; NanoKVM identifies itself as a generic HID device by default.',
+          vendorId: 'Vendor ID',
+          productId: 'Product ID',
+          manufacturer: 'Manufacturer',
+          product: 'Product Name',
+          serial: 'Serial Number',
+          reset: 'Reset to Default',
+          applyNote: 'Changes re-enumerate the USB gadget on the host. Reset to Default removes the overrides and falls back to the legacy or factory values.',
+          invalidId: 'Vendor/Product ID must be 4 hex digits, e.g. 0x3346',
+          invalidString: 'Must be 0-32 printable ASCII characters',
+          saved: 'USB identity updated',
+          saveFailed: 'Failed to update USB identity'
+        }
       },
       network: {
         title: 'Réseau',
@@ -706,6 +739,18 @@ const fr = {
           subnetMask: 'Masque de sous-réseau',
           router: 'Routeur',
           none: 'Aucun'
+        },
+        services: {
+          ssdpd: {
+            title: 'SSDP',
+            description: 'UPnP device discovery',
+            tip: 'Disabled by default'
+          },
+          dnsmasq: {
+            title: 'dnsmasq',
+            description: 'DHCP/DNS server',
+            tip: 'Disabled by default'
+          }
         }
       },
       tailscale: {
@@ -885,6 +930,28 @@ const fr = {
           catalogFailed:
             'Impossible de charger la liste des autorisations. Fermez ce dialogue et réessayez.'
         }
+      },
+      diagnostics: {
+        title: 'Diagnostics',
+        refresh: 'Refresh',
+        app: 'App version',
+        image: 'Image version',
+        hw: 'Hardware',
+        hdmiVersion: 'HDMI chip',
+        hostname: 'Hostname',
+        deviceKey: 'Device key',
+        previewUpdates: 'Preview updates',
+        fps: 'Video FPS',
+        state: 'Video state',
+        type: 'Video type',
+        resolution: 'Resolution',
+        hdmiSignal: 'HDMI signal',
+        processes: 'Processes',
+        running: 'running',
+        stopped: 'stopped',
+        firewall: 'Firewall (INPUT)',
+        yes: 'yes',
+        no: 'no'
       }
     },
     picoclaw: {
@@ -1060,7 +1127,21 @@ const fr = {
     },
     menu: {
       collapse: 'Réduire le menu',
-      expand: 'Développer le menu'
+      expand: 'Développer le menu',
+      more: 'More',
+      less: 'Less',
+      files: 'Files',
+      ai: 'AI',
+      fullscreen: 'Full screen',
+      hide: 'Hide',
+      keyboardTools: 'Keys',
+      wol: 'WOL',
+      mobileControls: 'Console controls'
+    },
+    recorder: {
+      title: 'Screen Recorder',
+      toggleStart: 'Start Recording (https mode only)',
+      toggleStop: 'Stop Recording'
     }
   }
 };

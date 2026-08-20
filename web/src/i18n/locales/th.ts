@@ -192,7 +192,8 @@ const th = {
           activate: 'เปิดใช้งานปุ่ม',
           input: 'กรุณากดทางลัด...'
         }
-      }
+      },
+      dropdownJapanese: 'Japanese'
     },
     mouse: {
       title: 'เมาส์',
@@ -433,6 +434,9 @@ const th = {
       okBtn: 'ใช่',
       cancelBtn: 'ไม่ใช่'
     },
+    reboot: {
+      title: 'รีบูต'
+    },
     settings: {
       terminal: {
         sessionLimitHint: 'กำหนดจำนวนเซสชันสูงสุด; 0 หมายถึงไม่จำกัด',
@@ -502,8 +506,6 @@ const th = {
         imageTip: 'เวอร์ชั่น Image ระบบ NanoKVM',
         deviceKey: 'คีย์อุปกรณ์',
         community: 'ชุมชน',
-        hostname: 'ชื่อโฮสต์',
-        hostnameUpdated: 'อัปเดตชื่อโฮสต์แล้ว รีบูตเพื่อใช้',
         ipType: {
           Wired: 'มีสาย',
           Wireless: 'ไร้สาย',
@@ -528,7 +530,17 @@ const th = {
           keyboardLedStatusDesc:
             'แสดงสถานะ Num Lock, Caps Lock และ Scroll Lock ของคอมพิวเตอร์ระยะไกล',
           icons: 'ไอคอนเมนูย่อย',
-          iconsDesc: 'แสดงไอคอนเมนูย่อยในแถบเมนู'
+          iconsDesc: 'แสดงไอคอนเมนูย่อยในแถบเมนู',
+          picoclawDisabled: 'PicoClaw is disabled — enable it in the PicoClaw settings first'
+        },
+        logo: {
+          title: 'Logo',
+          description: 'Login page logo + favicon (png/jpg/gif/ico, max 1 MiB)',
+          upload: 'Upload',
+          reset: 'Reset',
+          saved: 'Logo updated',
+          uploadFailed: 'Upload failed',
+          resetFailed: 'Reset failed'
         }
       },
       keyboardLedStatus: {
@@ -613,7 +625,28 @@ const th = {
           'การเปิดดิสก์เสมือนจะยกเลิกการเมานต์อิมเมจ และขัดขวางการดาวน์โหลดหรืออัปโหลดอิมเมจที่กำลังดำเนินอยู่ ดำเนินการต่อหรือไม่?',
         diskBreakDownload: 'การเปิดดิสก์เสมือนจะขัดขวางการดาวน์โหลดอิมเมจ ดำเนินการต่อหรือไม่?',
         attention: 'ความสนใจ',
-        updateFailed: 'อัปเดตอุปกรณ์เสมือนไม่สำเร็จ'
+        updateFailed: 'อัปเดตอุปกรณ์เสมือนไม่สำเร็จ',
+        identity: {
+          name: 'Hostname',
+          nameDesc: 'Network hostname (applies on reboot); independent from the USB identity',
+          saved: 'Saved'
+        },
+        usbIdentity: {
+          title: 'USB Identity',
+          description: 'Customize the VID/PID and descriptor strings the USB gadget reports to the host. These values override the legacy device identity defaults.',
+          tooltip: 'Some hosts key automated provisioning off the USB device identity. Changing these fields does not affect KVM functionality; NanoKVM identifies itself as a generic HID device by default.',
+          vendorId: 'Vendor ID',
+          productId: 'Product ID',
+          manufacturer: 'Manufacturer',
+          product: 'Product Name',
+          serial: 'Serial Number',
+          reset: 'Reset to Default',
+          applyNote: 'Changes re-enumerate the USB gadget on the host. Reset to Default removes the overrides and falls back to the legacy or factory values.',
+          invalidId: 'Vendor/Product ID must be 4 hex digits, e.g. 0x3346',
+          invalidString: 'Must be 0-32 printable ASCII characters',
+          saved: 'USB identity updated',
+          saveFailed: 'Failed to update USB identity'
+        }
       },
       network: {
         title: 'เครือข่าย',
@@ -681,6 +714,18 @@ const th = {
           subnetMask: 'ซับเน็ตมาสก์',
           router: 'เราเตอร์',
           none: 'ไม่มี'
+        },
+        services: {
+          ssdpd: {
+            title: 'SSDP',
+            description: 'UPnP device discovery',
+            tip: 'Disabled by default'
+          },
+          dnsmasq: {
+            title: 'dnsmasq',
+            description: 'DHCP/DNS server',
+            tip: 'Disabled by default'
+          }
         }
       },
       tailscale: {
@@ -853,6 +898,28 @@ const th = {
           adminAll: 'ผู้ดูแลระบบมีทุกสิทธิ์',
           catalogFailed: 'โหลดรายการสิทธิ์ไม่สำเร็จ ปิดหน้าต่างนี้แล้วลองใหม่'
         }
+      },
+      diagnostics: {
+        title: 'Diagnostics',
+        refresh: 'Refresh',
+        app: 'App version',
+        image: 'Image version',
+        hw: 'Hardware',
+        hdmiVersion: 'HDMI chip',
+        hostname: 'Hostname',
+        deviceKey: 'Device key',
+        previewUpdates: 'Preview updates',
+        fps: 'Video FPS',
+        state: 'Video state',
+        type: 'Video type',
+        resolution: 'Resolution',
+        hdmiSignal: 'HDMI signal',
+        processes: 'Processes',
+        running: 'running',
+        stopped: 'stopped',
+        firewall: 'Firewall (INPUT)',
+        yes: 'yes',
+        no: 'no'
       }
     },
     picoclaw: {
@@ -1028,7 +1095,21 @@ const th = {
     },
     menu: {
       collapse: 'ย่อเมนู',
-      expand: 'ขยายเมนู'
+      expand: 'ขยายเมนู',
+      more: 'More',
+      less: 'Less',
+      files: 'Files',
+      ai: 'AI',
+      fullscreen: 'Full screen',
+      hide: 'Hide',
+      keyboardTools: 'Keys',
+      wol: 'WOL',
+      mobileControls: 'Console controls'
+    },
+    recorder: {
+      title: 'Screen Recorder',
+      toggleStart: 'Start Recording (https mode only)',
+      toggleStop: 'Stop Recording'
     }
   }
 };

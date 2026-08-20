@@ -199,7 +199,8 @@ const hu = {
           activate: 'Billentyűk aktiválása',
           input: 'Kérjük, nyomja meg a parancsikont...'
         }
-      }
+      },
+      dropdownJapanese: 'Japanese'
     },
     mouse: {
       title: 'Egér',
@@ -449,6 +450,9 @@ const hu = {
       okBtn: 'Igen',
       cancelBtn: 'Nem'
     },
+    reboot: {
+      title: 'Újraindítás'
+    },
     settings: {
       terminal: {
         sessionLimitHint: 'Állítsa be a munkamenetek maximális számát; a 0 korlátlant jelent.',
@@ -520,8 +524,6 @@ const hu = {
         imageTip: 'NanoKVM rendszerkép verziója',
         deviceKey: 'Eszköz kulcs',
         community: 'Közösség',
-        hostname: 'Gazdanév',
-        hostnameUpdated: 'Gazdanév frissítve. Az alkalmazáshoz indítsa újra.',
         ipType: {
           Wired: 'Vezetékes',
           Wireless: 'Vezeték nélküli',
@@ -546,7 +548,17 @@ const hu = {
           keyboardLedStatusDesc:
             'A távoli számítógép Num Lock, Caps Lock és Scroll Lock állapotának megjelenítése',
           icons: 'Almenü ikonok',
-          iconsDesc: 'Almenüikonok megjelenítése a menüsorban'
+          iconsDesc: 'Almenüikonok megjelenítése a menüsorban',
+          picoclawDisabled: 'PicoClaw is disabled — enable it in the PicoClaw settings first'
+        },
+        logo: {
+          title: 'Logo',
+          description: 'Login page logo + favicon (png/jpg/gif/ico, max 1 MiB)',
+          upload: 'Upload',
+          reset: 'Reset',
+          saved: 'Logo updated',
+          uploadFailed: 'Upload failed',
+          resetFailed: 'Reset failed'
         }
       },
       keyboardLedStatus: {
@@ -632,7 +644,28 @@ const hu = {
           'Enabling the virtual disk cancels the mounted image and interrupts a running image download or upload. Continue?',
         diskBreakDownload: 'Enabling the virtual disk interrupts the image download. Continue?',
         attention: 'Figyelem',
-        updateFailed: 'A virtuális eszköz frissítése nem sikerült'
+        updateFailed: 'A virtuális eszköz frissítése nem sikerült',
+        identity: {
+          name: 'Hostname',
+          nameDesc: 'Network hostname (applies on reboot); independent from the USB identity',
+          saved: 'Saved'
+        },
+        usbIdentity: {
+          title: 'USB Identity',
+          description: 'Customize the VID/PID and descriptor strings the USB gadget reports to the host. These values override the legacy device identity defaults.',
+          tooltip: 'Some hosts key automated provisioning off the USB device identity. Changing these fields does not affect KVM functionality; NanoKVM identifies itself as a generic HID device by default.',
+          vendorId: 'Vendor ID',
+          productId: 'Product ID',
+          manufacturer: 'Manufacturer',
+          product: 'Product Name',
+          serial: 'Serial Number',
+          reset: 'Reset to Default',
+          applyNote: 'Changes re-enumerate the USB gadget on the host. Reset to Default removes the overrides and falls back to the legacy or factory values.',
+          invalidId: 'Vendor/Product ID must be 4 hex digits, e.g. 0x3346',
+          invalidString: 'Must be 0-32 printable ASCII characters',
+          saved: 'USB identity updated',
+          saveFailed: 'Failed to update USB identity'
+        }
       },
       network: {
         title: 'Hálózat',
@@ -700,6 +733,18 @@ const hu = {
           subnetMask: 'Alhálózati maszk',
           router: 'Router',
           none: 'Nincs'
+        },
+        services: {
+          ssdpd: {
+            title: 'SSDP',
+            description: 'UPnP device discovery',
+            tip: 'Disabled by default'
+          },
+          dnsmasq: {
+            title: 'dnsmasq',
+            description: 'DHCP/DNS server',
+            tip: 'Disabled by default'
+          }
         }
       },
       tailscale: {
@@ -876,6 +921,28 @@ const hu = {
           adminAll: 'Az adminisztrátorok minden engedéllyel rendelkeznek',
           catalogFailed: 'Az engedélylista nem tölthető be. Zárja be az ablakot, és próbálja újra.'
         }
+      },
+      diagnostics: {
+        title: 'Diagnostics',
+        refresh: 'Refresh',
+        app: 'App version',
+        image: 'Image version',
+        hw: 'Hardware',
+        hdmiVersion: 'HDMI chip',
+        hostname: 'Hostname',
+        deviceKey: 'Device key',
+        previewUpdates: 'Preview updates',
+        fps: 'Video FPS',
+        state: 'Video state',
+        type: 'Video type',
+        resolution: 'Resolution',
+        hdmiSignal: 'HDMI signal',
+        processes: 'Processes',
+        running: 'running',
+        stopped: 'stopped',
+        firewall: 'Firewall (INPUT)',
+        yes: 'yes',
+        no: 'no'
       }
     },
     picoclaw: {
@@ -1052,7 +1119,21 @@ const hu = {
     },
     menu: {
       collapse: 'Menü összecsukása',
-      expand: 'Bontsa ki a menüt'
+      expand: 'Bontsa ki a menüt',
+      more: 'More',
+      less: 'Less',
+      files: 'Files',
+      ai: 'AI',
+      fullscreen: 'Full screen',
+      hide: 'Hide',
+      keyboardTools: 'Keys',
+      wol: 'WOL',
+      mobileControls: 'Console controls'
+    },
+    recorder: {
+      title: 'Screen Recorder',
+      toggleStart: 'Start Recording (https mode only)',
+      toggleStop: 'Stop Recording'
     }
   }
 };

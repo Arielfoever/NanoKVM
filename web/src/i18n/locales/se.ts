@@ -194,7 +194,8 @@ const se = {
           activate: 'Aktivera tangenter',
           input: 'Vänligen tryck på genvägen...'
         }
-      }
+      },
+      dropdownJapanese: 'Japanese'
     },
     mouse: {
       title: 'Mus',
@@ -439,6 +440,9 @@ const se = {
       okBtn: 'Ja',
       cancelBtn: 'Nej'
     },
+    reboot: {
+      title: 'Starta om'
+    },
     settings: {
       terminal: {
         sessionLimitHint: 'Ange maximalt antal sessioner; 0 betyder obegränsat.',
@@ -510,8 +514,6 @@ const se = {
         imageTip: 'NanoKVM systemavbildningsversion',
         deviceKey: 'Enhetsnyckel',
         community: 'Community',
-        hostname: 'Värdnamn',
-        hostnameUpdated: 'Värdnamn uppdaterat. Starta om för att tillämpa.',
         ipType: {
           Wired: 'Trådbundet',
           Wireless: 'Trådlöst',
@@ -536,7 +538,17 @@ const se = {
           keyboardLedStatusDesc:
             'Visa Num Lock-, Caps Lock- och Scroll Lock-status för fjärrdatorn',
           icons: 'Undermenyikoner',
-          iconsDesc: 'Visa undermenyikoner i menyraden'
+          iconsDesc: 'Visa undermenyikoner i menyraden',
+          picoclawDisabled: 'PicoClaw is disabled — enable it in the PicoClaw settings first'
+        },
+        logo: {
+          title: 'Logo',
+          description: 'Login page logo + favicon (png/jpg/gif/ico, max 1 MiB)',
+          upload: 'Upload',
+          reset: 'Reset',
+          saved: 'Logo updated',
+          uploadFailed: 'Upload failed',
+          resetFailed: 'Reset failed'
         }
       },
       keyboardLedStatus: {
@@ -623,7 +635,28 @@ const se = {
         diskBreakDownload:
           'Att aktivera den virtuella disken avbryter nedladdningen av avbildningar. Fortsätta?',
         attention: 'Observera',
-        updateFailed: 'Det gick inte att uppdatera den virtuella enheten'
+        updateFailed: 'Det gick inte att uppdatera den virtuella enheten',
+        identity: {
+          name: 'Hostname',
+          nameDesc: 'Network hostname (applies on reboot); independent from the USB identity',
+          saved: 'Saved'
+        },
+        usbIdentity: {
+          title: 'USB Identity',
+          description: 'Customize the VID/PID and descriptor strings the USB gadget reports to the host. These values override the legacy device identity defaults.',
+          tooltip: 'Some hosts key automated provisioning off the USB device identity. Changing these fields does not affect KVM functionality; NanoKVM identifies itself as a generic HID device by default.',
+          vendorId: 'Vendor ID',
+          productId: 'Product ID',
+          manufacturer: 'Manufacturer',
+          product: 'Product Name',
+          serial: 'Serial Number',
+          reset: 'Reset to Default',
+          applyNote: 'Changes re-enumerate the USB gadget on the host. Reset to Default removes the overrides and falls back to the legacy or factory values.',
+          invalidId: 'Vendor/Product ID must be 4 hex digits, e.g. 0x3346',
+          invalidString: 'Must be 0-32 printable ASCII characters',
+          saved: 'USB identity updated',
+          saveFailed: 'Failed to update USB identity'
+        }
       },
       network: {
         title: 'Nätverk',
@@ -691,6 +724,18 @@ const se = {
           subnetMask: 'Subnätmask',
           router: 'Router',
           none: 'Ingen'
+        },
+        services: {
+          ssdpd: {
+            title: 'SSDP',
+            description: 'UPnP device discovery',
+            tip: 'Disabled by default'
+          },
+          dnsmasq: {
+            title: 'dnsmasq',
+            description: 'DHCP/DNS server',
+            tip: 'Disabled by default'
+          }
         }
       },
       tailscale: {
@@ -866,6 +911,28 @@ const se = {
           adminAll: 'Administratörer har alla behörigheter',
           catalogFailed: 'Behörighetslistan kunde inte läsas in. Stäng dialogen och försök igen.'
         }
+      },
+      diagnostics: {
+        title: 'Diagnostics',
+        refresh: 'Refresh',
+        app: 'App version',
+        image: 'Image version',
+        hw: 'Hardware',
+        hdmiVersion: 'HDMI chip',
+        hostname: 'Hostname',
+        deviceKey: 'Device key',
+        previewUpdates: 'Preview updates',
+        fps: 'Video FPS',
+        state: 'Video state',
+        type: 'Video type',
+        resolution: 'Resolution',
+        hdmiSignal: 'HDMI signal',
+        processes: 'Processes',
+        running: 'running',
+        stopped: 'stopped',
+        firewall: 'Firewall (INPUT)',
+        yes: 'yes',
+        no: 'no'
       }
     },
     picoclaw: {
@@ -1041,7 +1108,21 @@ const se = {
     },
     menu: {
       collapse: 'Fäll ihop menyn',
-      expand: 'Expandera menyn'
+      expand: 'Expandera menyn',
+      more: 'More',
+      less: 'Less',
+      files: 'Files',
+      ai: 'AI',
+      fullscreen: 'Full screen',
+      hide: 'Hide',
+      keyboardTools: 'Keys',
+      wol: 'WOL',
+      mobileControls: 'Console controls'
+    },
+    recorder: {
+      title: 'Screen Recorder',
+      toggleStart: 'Start Recording (https mode only)',
+      toggleStop: 'Stop Recording'
     }
   }
 };

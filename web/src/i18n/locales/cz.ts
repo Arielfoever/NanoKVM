@@ -197,7 +197,8 @@ const cz = {
           activate: 'Aktivovat klávesy',
           input: 'Stiskněte prosím zkratku...'
         }
-      }
+      },
+      dropdownJapanese: 'Japanese'
     },
     mouse: {
       title: 'Myš',
@@ -444,6 +445,9 @@ const cz = {
       okBtn: 'Ano',
       cancelBtn: 'Ne'
     },
+    reboot: {
+      title: 'Restartujte'
+    },
     settings: {
       terminal: {
         sessionLimitHint: 'Nastavte maximální počet relací; 0 znamená bez omezení.',
@@ -515,8 +519,6 @@ const cz = {
         imageTip: 'Verze systémového obrazu NanoKVM',
         deviceKey: 'Klíč zařízení',
         community: 'Komunita',
-        hostname: 'Název hostitele',
-        hostnameUpdated: 'Název hostitele byl aktualizován. Pro použití restartujte.',
         ipType: {
           Wired: 'Kabelové',
           Wireless: 'Bezdrátové',
@@ -541,7 +543,17 @@ const cz = {
           keyboardLedStatusDesc:
             'Zobrazit stav Num Lock, Caps Lock a Scroll Lock vzdáleného počítače',
           icons: 'Ikony podnabídky',
-          iconsDesc: 'Zobrazení ikon podnabídky na liště nabídek'
+          iconsDesc: 'Zobrazení ikon podnabídky na liště nabídek',
+          picoclawDisabled: 'PicoClaw is disabled — enable it in the PicoClaw settings first'
+        },
+        logo: {
+          title: 'Logo',
+          description: 'Login page logo + favicon (png/jpg/gif/ico, max 1 MiB)',
+          upload: 'Upload',
+          reset: 'Reset',
+          saved: 'Logo updated',
+          uploadFailed: 'Upload failed',
+          resetFailed: 'Reset failed'
         }
       },
       keyboardLedStatus: {
@@ -626,7 +638,28 @@ const cz = {
           'Enabling the virtual disk cancels the mounted image and interrupts a running image download or upload. Continue?',
         diskBreakDownload: 'Enabling the virtual disk interrupts the image download. Continue?',
         attention: 'Pozor',
-        updateFailed: 'Aktualizace virtuálního zařízení se nezdařila'
+        updateFailed: 'Aktualizace virtuálního zařízení se nezdařila',
+        identity: {
+          name: 'Hostname',
+          nameDesc: 'Network hostname (applies on reboot); independent from the USB identity',
+          saved: 'Saved'
+        },
+        usbIdentity: {
+          title: 'USB Identity',
+          description: 'Customize the VID/PID and descriptor strings the USB gadget reports to the host. These values override the legacy device identity defaults.',
+          tooltip: 'Some hosts key automated provisioning off the USB device identity. Changing these fields does not affect KVM functionality; NanoKVM identifies itself as a generic HID device by default.',
+          vendorId: 'Vendor ID',
+          productId: 'Product ID',
+          manufacturer: 'Manufacturer',
+          product: 'Product Name',
+          serial: 'Serial Number',
+          reset: 'Reset to Default',
+          applyNote: 'Changes re-enumerate the USB gadget on the host. Reset to Default removes the overrides and falls back to the legacy or factory values.',
+          invalidId: 'Vendor/Product ID must be 4 hex digits, e.g. 0x3346',
+          invalidString: 'Must be 0-32 printable ASCII characters',
+          saved: 'USB identity updated',
+          saveFailed: 'Failed to update USB identity'
+        }
       },
       network: {
         title: 'Síť',
@@ -694,6 +727,18 @@ const cz = {
           subnetMask: 'Maska podsítě',
           router: 'Router',
           none: 'Žádné'
+        },
+        services: {
+          ssdpd: {
+            title: 'SSDP',
+            description: 'UPnP device discovery',
+            tip: 'Disabled by default'
+          },
+          dnsmasq: {
+            title: 'dnsmasq',
+            description: 'DHCP/DNS server',
+            tip: 'Disabled by default'
+          }
         }
       },
       tailscale: {
@@ -868,6 +913,28 @@ const cz = {
           adminAll: 'Administrátoři mají všechna oprávnění',
           catalogFailed: 'Seznam oprávnění se nepodařilo načíst. Zavřete dialog a zkuste to znovu.'
         }
+      },
+      diagnostics: {
+        title: 'Diagnostics',
+        refresh: 'Refresh',
+        app: 'App version',
+        image: 'Image version',
+        hw: 'Hardware',
+        hdmiVersion: 'HDMI chip',
+        hostname: 'Hostname',
+        deviceKey: 'Device key',
+        previewUpdates: 'Preview updates',
+        fps: 'Video FPS',
+        state: 'Video state',
+        type: 'Video type',
+        resolution: 'Resolution',
+        hdmiSignal: 'HDMI signal',
+        processes: 'Processes',
+        running: 'running',
+        stopped: 'stopped',
+        firewall: 'Firewall (INPUT)',
+        yes: 'yes',
+        no: 'no'
       }
     },
     picoclaw: {
@@ -1043,7 +1110,21 @@ const cz = {
     },
     menu: {
       collapse: 'Sbalit nabídku',
-      expand: 'Rozbalte nabídku'
+      expand: 'Rozbalte nabídku',
+      more: 'More',
+      less: 'Less',
+      files: 'Files',
+      ai: 'AI',
+      fullscreen: 'Full screen',
+      hide: 'Hide',
+      keyboardTools: 'Keys',
+      wol: 'WOL',
+      mobileControls: 'Console controls'
+    },
+    recorder: {
+      title: 'Screen Recorder',
+      toggleStart: 'Start Recording (https mode only)',
+      toggleStop: 'Stop Recording'
     }
   }
 };

@@ -198,7 +198,8 @@ const ru = {
           activate: 'Активировать клавиши',
           input: 'Пожалуйста, нажмите ярлык...'
         }
-      }
+      },
+      dropdownJapanese: 'Japanese'
     },
     mouse: {
       title: 'Мышь',
@@ -443,6 +444,9 @@ const ru = {
       okBtn: 'Да',
       cancelBtn: 'Нет'
     },
+    reboot: {
+      title: 'Перезагрузка'
+    },
     settings: {
       terminal: {
         sessionLimitHint: 'Задайте максимальное число сеансов; 0 означает отсутствие ограничений.',
@@ -514,9 +518,6 @@ const ru = {
         imageTip: 'Версия системного образа NanoKVM',
         deviceKey: 'Ключ устройства',
         community: 'Сообщество',
-        hostname: 'Имя хоста',
-        hostnameUpdated:
-          'Имя хоста изменено. Перезагрузите NanoKVM, чтобы настройки вступили в силу.',
         ipType: {
           Wired: 'Проводное',
           Wireless: 'Беспроводное',
@@ -541,7 +542,17 @@ const ru = {
           keyboardLedStatusDesc:
             'Показывать состояние Num Lock, Caps Lock и Scroll Lock удалённого компьютера',
           icons: 'Значки подменю',
-          iconsDesc: 'Отображение значков подменю в строке меню'
+          iconsDesc: 'Отображение значков подменю в строке меню',
+          picoclawDisabled: 'PicoClaw is disabled — enable it in the PicoClaw settings first'
+        },
+        logo: {
+          title: 'Logo',
+          description: 'Login page logo + favicon (png/jpg/gif/ico, max 1 MiB)',
+          upload: 'Upload',
+          reset: 'Reset',
+          saved: 'Logo updated',
+          uploadFailed: 'Upload failed',
+          resetFailed: 'Reset failed'
         }
       },
       keyboardLedStatus: {
@@ -628,7 +639,28 @@ const ru = {
           'Включение виртуального диска отменит смонтированный образ и прервёт текущую загрузку или выгрузку образа. Продолжить?',
         diskBreakDownload: 'Включение виртуального диска прервёт загрузку образов. Продолжить?',
         attention: 'Внимание',
-        updateFailed: 'Не удалось обновить виртуальное устройство'
+        updateFailed: 'Не удалось обновить виртуальное устройство',
+        identity: {
+          name: 'Hostname',
+          nameDesc: 'Network hostname (applies on reboot); independent from the USB identity',
+          saved: 'Saved'
+        },
+        usbIdentity: {
+          title: 'USB Identity',
+          description: 'Customize the VID/PID and descriptor strings the USB gadget reports to the host. These values override the legacy device identity defaults.',
+          tooltip: 'Some hosts key automated provisioning off the USB device identity. Changing these fields does not affect KVM functionality; NanoKVM identifies itself as a generic HID device by default.',
+          vendorId: 'Vendor ID',
+          productId: 'Product ID',
+          manufacturer: 'Manufacturer',
+          product: 'Product Name',
+          serial: 'Serial Number',
+          reset: 'Reset to Default',
+          applyNote: 'Changes re-enumerate the USB gadget on the host. Reset to Default removes the overrides and falls back to the legacy or factory values.',
+          invalidId: 'Vendor/Product ID must be 4 hex digits, e.g. 0x3346',
+          invalidString: 'Must be 0-32 printable ASCII characters',
+          saved: 'USB identity updated',
+          saveFailed: 'Failed to update USB identity'
+        }
       },
       network: {
         title: 'Сеть',
@@ -696,6 +728,18 @@ const ru = {
           subnetMask: 'Маска подсети',
           router: 'Маршрутизатор',
           none: 'Нет'
+        },
+        services: {
+          ssdpd: {
+            title: 'SSDP',
+            description: 'UPnP device discovery',
+            tip: 'Disabled by default'
+          },
+          dnsmasq: {
+            title: 'dnsmasq',
+            description: 'DHCP/DNS server',
+            tip: 'Disabled by default'
+          }
         }
       },
       tailscale: {
@@ -871,6 +915,28 @@ const ru = {
           adminAll: 'Администраторы имеют все разрешения',
           catalogFailed: 'Не удалось загрузить список разрешений. Закройте окно и попробуйте снова.'
         }
+      },
+      diagnostics: {
+        title: 'Diagnostics',
+        refresh: 'Refresh',
+        app: 'App version',
+        image: 'Image version',
+        hw: 'Hardware',
+        hdmiVersion: 'HDMI chip',
+        hostname: 'Hostname',
+        deviceKey: 'Device key',
+        previewUpdates: 'Preview updates',
+        fps: 'Video FPS',
+        state: 'Video state',
+        type: 'Video type',
+        resolution: 'Resolution',
+        hdmiSignal: 'HDMI signal',
+        processes: 'Processes',
+        running: 'running',
+        stopped: 'stopped',
+        firewall: 'Firewall (INPUT)',
+        yes: 'yes',
+        no: 'no'
       }
     },
     picoclaw: {
@@ -1046,7 +1112,21 @@ const ru = {
     },
     menu: {
       collapse: 'Свернуть меню',
-      expand: 'Развернуть меню'
+      expand: 'Развернуть меню',
+      more: 'More',
+      less: 'Less',
+      files: 'Files',
+      ai: 'AI',
+      fullscreen: 'Full screen',
+      hide: 'Hide',
+      keyboardTools: 'Keys',
+      wol: 'WOL',
+      mobileControls: 'Console controls'
+    },
+    recorder: {
+      title: 'Screen Recorder',
+      toggleStart: 'Start Recording (https mode only)',
+      toggleStop: 'Stop Recording'
     }
   }
 };

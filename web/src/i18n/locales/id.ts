@@ -197,7 +197,8 @@ const id = {
           activate: 'Aktifkan tombol',
           input: 'Silakan tekan pintasan...'
         }
-      }
+      },
+      dropdownJapanese: 'Japanese'
     },
     mouse: {
       title: 'Tikus',
@@ -444,6 +445,9 @@ const id = {
       okBtn: 'Ya',
       cancelBtn: 'Tidak'
     },
+    reboot: {
+      title: 'Mulai ulang'
+    },
     settings: {
       terminal: {
         sessionLimitHint: 'Atur jumlah maksimum sesi; 0 berarti tanpa batas.',
@@ -515,8 +519,6 @@ const id = {
         imageTip: 'Versi image sistem NanoKVM',
         deviceKey: 'Kunci Perangkat',
         community: 'Komunitas',
-        hostname: 'Nama Host',
-        hostnameUpdated: 'Nama host diperbarui. Nyalakan ulang untuk menerapkan.',
         ipType: {
           Wired: 'Berkabel',
           Wireless: 'Nirkabel',
@@ -541,7 +543,17 @@ const id = {
           keyboardLedStatusDesc:
             'Tampilkan status Num Lock, Caps Lock, dan Scroll Lock komputer jarak jauh',
           icons: 'Ikon Submenu',
-          iconsDesc: 'Menampilkan ikon submenu di bilah menu'
+          iconsDesc: 'Menampilkan ikon submenu di bilah menu',
+          picoclawDisabled: 'PicoClaw is disabled — enable it in the PicoClaw settings first'
+        },
+        logo: {
+          title: 'Logo',
+          description: 'Login page logo + favicon (png/jpg/gif/ico, max 1 MiB)',
+          upload: 'Upload',
+          reset: 'Reset',
+          saved: 'Logo updated',
+          uploadFailed: 'Upload failed',
+          resetFailed: 'Reset failed'
         }
       },
       keyboardLedStatus: {
@@ -626,7 +638,28 @@ const id = {
           'Enabling the virtual disk cancels the mounted image and interrupts a running image download or upload. Continue?',
         diskBreakDownload: 'Enabling the virtual disk interrupts the image download. Continue?',
         attention: 'Perhatian',
-        updateFailed: 'Gagal memperbarui perangkat virtual'
+        updateFailed: 'Gagal memperbarui perangkat virtual',
+        identity: {
+          name: 'Hostname',
+          nameDesc: 'Network hostname (applies on reboot); independent from the USB identity',
+          saved: 'Saved'
+        },
+        usbIdentity: {
+          title: 'USB Identity',
+          description: 'Customize the VID/PID and descriptor strings the USB gadget reports to the host. These values override the legacy device identity defaults.',
+          tooltip: 'Some hosts key automated provisioning off the USB device identity. Changing these fields does not affect KVM functionality; NanoKVM identifies itself as a generic HID device by default.',
+          vendorId: 'Vendor ID',
+          productId: 'Product ID',
+          manufacturer: 'Manufacturer',
+          product: 'Product Name',
+          serial: 'Serial Number',
+          reset: 'Reset to Default',
+          applyNote: 'Changes re-enumerate the USB gadget on the host. Reset to Default removes the overrides and falls back to the legacy or factory values.',
+          invalidId: 'Vendor/Product ID must be 4 hex digits, e.g. 0x3346',
+          invalidString: 'Must be 0-32 printable ASCII characters',
+          saved: 'USB identity updated',
+          saveFailed: 'Failed to update USB identity'
+        }
       },
       network: {
         title: 'Jaringan',
@@ -694,6 +727,18 @@ const id = {
           subnetMask: 'Subnet mask',
           router: 'Router',
           none: 'Tidak ada'
+        },
+        services: {
+          ssdpd: {
+            title: 'SSDP',
+            description: 'UPnP device discovery',
+            tip: 'Disabled by default'
+          },
+          dnsmasq: {
+            title: 'dnsmasq',
+            description: 'DHCP/DNS server',
+            tip: 'Disabled by default'
+          }
         }
       },
       tailscale: {
@@ -870,6 +915,28 @@ const id = {
           adminAll: 'Administrator memiliki semua izin',
           catalogFailed: 'Daftar izin gagal dimuat. Tutup dialog ini dan coba lagi.'
         }
+      },
+      diagnostics: {
+        title: 'Diagnostics',
+        refresh: 'Refresh',
+        app: 'App version',
+        image: 'Image version',
+        hw: 'Hardware',
+        hdmiVersion: 'HDMI chip',
+        hostname: 'Hostname',
+        deviceKey: 'Device key',
+        previewUpdates: 'Preview updates',
+        fps: 'Video FPS',
+        state: 'Video state',
+        type: 'Video type',
+        resolution: 'Resolution',
+        hdmiSignal: 'HDMI signal',
+        processes: 'Processes',
+        running: 'running',
+        stopped: 'stopped',
+        firewall: 'Firewall (INPUT)',
+        yes: 'yes',
+        no: 'no'
       }
     },
     picoclaw: {
@@ -1045,7 +1112,21 @@ const id = {
     },
     menu: {
       collapse: 'Tutup Menu',
-      expand: 'Perluas Menu'
+      expand: 'Perluas Menu',
+      more: 'More',
+      less: 'Less',
+      files: 'Files',
+      ai: 'AI',
+      fullscreen: 'Full screen',
+      hide: 'Hide',
+      keyboardTools: 'Keys',
+      wol: 'WOL',
+      mobileControls: 'Console controls'
+    },
+    recorder: {
+      title: 'Screen Recorder',
+      toggleStart: 'Start Recording (https mode only)',
+      toggleStop: 'Stop Recording'
     }
   }
 };

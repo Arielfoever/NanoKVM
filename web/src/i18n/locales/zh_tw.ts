@@ -188,7 +188,8 @@ const zh_tw = {
           activate: '啟用按鍵',
           input: '請按快捷鍵...'
         }
-      }
+      },
+      dropdownJapanese: '日語'
     },
     mouse: {
       title: '滑鼠',
@@ -366,11 +367,11 @@ const zh_tw = {
       serialPortPlaceholder: '請輸入 Serial Port',
       baudrate: '鮑率',
       parity: '同位檢查',
-      parityNone: 'None',
+      parityNone: '無',
       parityEven: '偶同位',
       parityOdd: '奇同位',
       flowControl: '流量控制',
-      flowControlNone: 'None',
+      flowControlNone: '無',
       flowControlSoft: '軟體',
       flowControlHard: '硬體',
       dataBits: '資料位元',
@@ -425,6 +426,9 @@ const zh_tw = {
       powerConfirm: '確認執行電源的按鍵操作嗎？',
       okBtn: '確認',
       cancelBtn: '取消'
+    },
+    reboot: {
+      title: '重新啟動'
     },
     settings: {
       title: '設定',
@@ -494,8 +498,6 @@ const zh_tw = {
         imageTip: 'NanoKVM 系统韌體版本',
         deviceKey: '設備序號',
         community: '社群',
-        hostname: '主機名稱',
-        hostnameUpdated: '已更新主機名稱. 請重新啟動以生效',
         ipType: {
           Wired: '有線',
           Wireless: '無線',
@@ -519,7 +521,17 @@ const zh_tw = {
           keyboardLedStatus: '鍵盤鎖定狀態指示燈',
           keyboardLedStatusDesc: '顯示遠端電腦的 Num Lock、Caps Lock 與 Scroll Lock 狀態',
           icons: '選單圖示',
-          iconsDesc: '是否在選單欄中顯示子選單圖示'
+          iconsDesc: '是否在選單欄中顯示子選單圖示',
+          picoclawDisabled: 'PicoClaw 已禁用 — 請先在 PicoClaw 設定中啟用'
+        },
+        logo: {
+          title: 'Logo',
+          description: '登入頁 Logo + 網站圖示（png/jpg/gif/ico，最大 1 MiB）',
+          upload: '上傳',
+          reset: '重置',
+          saved: 'Logo 已更新',
+          uploadFailed: '上傳失敗',
+          resetFailed: '重置失敗'
         }
       },
       keyboardLedStatus: {
@@ -556,7 +568,7 @@ const zh_tw = {
         },
         advanced: '進階設定',
         swap: {
-          title: 'Swap',
+          title: '交換',
           disable: '停用',
           description: '設定 Swap 檔大小',
           tip: '啟用此功能可能會減少SD卡的使用壽命！'
@@ -604,7 +616,28 @@ const zh_tw = {
           '開啟虛擬隨身碟會取消目前掛載的映像檔，並中斷正在進行的映像檔下載或上傳，是否繼續？',
         diskBreakDownload: '開啟虛擬隨身碟會中斷映像檔下載功能，是否繼續？',
         attention: '注意',
-        updateFailed: '虛擬裝置更新失敗'
+        updateFailed: '虛擬裝置更新失敗',
+        identity: {
+          name: '主機名',
+          nameDesc: '網路主機名（重啟後生效），與 USB 身份相互獨立',
+          saved: '已儲存'
+        },
+        usbIdentity: {
+          title: 'USB 身份',
+          description: '自定義 USB gadget 對主機報告的 VID/PID 和描述符字串；這些值優先於舊的裝置身份預設值。',
+          tooltip: '部分主機依據 USB 裝置身份進行自動配置。修改這些欄位不會影響 KVM 功能；NanoKVM 預設以通用 HID 裝置標識自身。',
+          vendorId: '廠商 ID',
+          productId: '產品 ID',
+          manufacturer: '廠商',
+          product: '產品名稱',
+          serial: '序列號',
+          reset: '恢復預設',
+          applyNote: '修改後主機會重新列舉 USB gadget；恢復預設會刪除覆蓋值，回退到舊配置或出廠值。',
+          invalidId: '廠商/產品 ID 必須是 4 位十六進位制，例如 0x3346',
+          invalidString: '必須為 0-32 個可列印 ASCII 字元',
+          saved: 'USB 身份已更新',
+          saveFailed: 'USB 身份更新失敗'
+        }
       },
       network: {
         title: '網路',
@@ -672,6 +705,18 @@ const zh_tw = {
           subnetMask: '子網路遮罩',
           router: '路由器',
           none: '無'
+        },
+        services: {
+          ssdpd: {
+            title: 'SSDP',
+            description: 'UPnP 裝置發現',
+            tip: '預設禁用'
+          },
+          dnsmasq: {
+            title: 'dnsmasq',
+            description: 'DHCP/DNS 伺服器',
+            tip: '預設禁用'
+          }
         }
       },
       tailscale: {
@@ -840,6 +885,28 @@ const zh_tw = {
           adminAll: '管理員擁有全部權限',
           catalogFailed: '權限清單載入失敗，請關閉後重試。'
         }
+      },
+      diagnostics: {
+        title: '診斷',
+        refresh: '重新整理',
+        app: '應用版本',
+        image: '映象版本',
+        hw: '硬體',
+        hdmiVersion: 'HDMI 晶片',
+        hostname: '主機名',
+        deviceKey: '裝置碼',
+        previewUpdates: '預覽更新',
+        fps: '影片幀率',
+        state: '影片狀態',
+        type: '影片型別',
+        resolution: '解析度',
+        hdmiSignal: 'HDMI 訊號',
+        processes: '程序',
+        running: '執行中',
+        stopped: '已停止',
+        firewall: '防火牆 (INPUT)',
+        yes: '是',
+        no: '否'
       }
     },
     picoclaw: {
@@ -1010,7 +1077,21 @@ const zh_tw = {
     },
     menu: {
       collapse: '收起選單',
-      expand: '展開選單'
+      expand: '展開選單',
+      more: '更多',
+      less: '更少',
+      files: '檔案',
+      ai: 'AI',
+      fullscreen: '全屏',
+      hide: '隱藏',
+      keyboardTools: '按鍵',
+      wol: 'WOL',
+      mobileControls: '控制台控制'
+    },
+    recorder: {
+      title: '螢幕錄製',
+      toggleStart: '開始螢幕錄製（僅 https 模式）',
+      toggleStop: '停止螢幕錄製'
     }
   }
 };
