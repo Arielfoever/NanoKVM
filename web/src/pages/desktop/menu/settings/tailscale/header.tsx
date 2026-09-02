@@ -10,6 +10,7 @@ import { Memory } from './memory.tsx';
 import { Swap } from './swap.tsx';
 import type { State } from './types.ts';
 import { Uninstall } from './uninstall.tsx';
+import { Update } from './update.tsx';
 
 type HeaderProps = {
   state: State | undefined;
@@ -102,6 +103,7 @@ export const Header = ({ state, onSuccess }: HeaderProps) => {
                     <Swap />
                   </>
                 )}
+                <Update />
                 <Uninstall onSuccess={onSuccess} />
               </div>
             }
