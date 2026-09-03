@@ -60,11 +60,13 @@ fi
 cd "$NANOKVM_PATH/support/sg2002"
 
 echo "::group::support: build kvm_system"
+./build kvm_system clean
 ./build kvm_system
 ./build kvm_system add_to_kvmapp
 echo "::endgroup::"
 
 echo "::group::support: build kvm_vision (libkvm.so)"
+./build kvm_vision clean
 ./build kvm_vision
 ./build kvm_vision add_to_kvmapp
 echo "::endgroup::"
@@ -72,7 +74,8 @@ echo "::endgroup::"
 echo "::group::server: cross-compile NanoKVM-Server"
 cd "$NANOKVM_PATH/server"
 # cgo's cache does not track changes to external .so files at the same path.
-./build.sh -a -tags=kvm_staged
+# -ldflags=-s drops the external symbol table and DWARF data for release builds.
+GOFLAGS="-ldflags=-s" ./build.sh -a -tags=kvm_staged
 echo "::endgroup::"
 
 # Compile the helper from the same tree as the init scripts it coordinates.

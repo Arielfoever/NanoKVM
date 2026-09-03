@@ -1,7 +1,9 @@
 #!/bin/bash
 
-export MAIXCDK_PATH=~/MaixCDK
-export NanoKVM_PATH=~/NanoKVM
+set -e
+
+export MAIXCDK_PATH="${MAIXCDK_PATH:-$HOME/MaixCDK}"
+export NanoKVM_PATH="${NanoKVM_PATH:-$HOME/NanoKVM}"
 
 Project_Name="None"
 Project_PATH="None"
@@ -16,9 +18,7 @@ maixcdk_build() {
 
   if [ "$input_value" = "from_zero" ]
   then
-    maixcdk build <<EOF
-2
-EOF
+    maixcdk build -p maixcam
   else
     maixcdk build
   fi
@@ -38,9 +38,25 @@ build_kvm_mmf() {
   cmake --install "$build_dir" || return 1
 }
 
+sync_component(){
+  local source="$1"
+  local target="$2"
+
+  case "$target" in
+    "$MAIXCDK_PATH"/components/*) ;;
+    *)
+      echo "Refusing to replace component outside MaixCDK: $target" >&2
+      exit 1
+    ;;
+  esac
+
+  rm -rf -- "$target"
+  cp -rf -- "$source" "$target"
+}
+
 update_components() {
-  cp -rf "$NanoKVM_PATH/support/sg2002/additional/kvm" "$MAIXCDK_PATH/components/" || return 1
-  cp -rf "$NanoKVM_PATH/support/sg2002/additional/kvm_mmf" "$MAIXCDK_PATH/components/" || return 1
+  sync_component "$NanoKVM_PATH/support/sg2002/additional/kvm" "$MAIXCDK_PATH/components/kvm" || return 1
+  sync_component "$NanoKVM_PATH/support/sg2002/additional/kvm_mmf" "$MAIXCDK_PATH/components/kvm_mmf" || return 1
   cp -f "$NanoKVM_PATH/support/sg2002/additional/peripheral/port/maixcam/maix_i2c.cpp" \
     "$MAIXCDK_PATH/components/peripheral/port/maixcam/maix_i2c.cpp" || return 1
 }
@@ -62,7 +78,11 @@ maixcdk_clean(){
 
 case "$1" in
   update_lib)
-    update_components || exit 1
+    # This script does not run under "set -e", and a release build relies on
+    # update_lib to guarantee the SDK components match the source tree. A copy
+    # that fails silently here would produce stale libraries, so fail loudly.
+    set -e
+    update_components
 
     echo -e "\e[36m[build] \e[32mupdate_lib ok!\e[0m"
     exit 0
@@ -115,6 +135,7 @@ then
 
       JSON_PATH="$Project_PATH/build/config/project_vars.json"
       Platform_Char="\"PLATFORM\": \"maixcam\""
+      SDK_Char="\"SDK_PATH\": \"$MAIXCDK_PATH\""
 
       if [ ! -e "$MAIXCDK_PATH/components/kvm" ]
       then
@@ -140,7 +161,13 @@ then
 
       if [ -f "$JSON_PATH" ]
       then
-        maixcdk_build || exit 1
+        if grep -Fq "$Platform_Char" "$JSON_PATH" &&
+           grep -Fq "$SDK_Char" "$JSON_PATH"; then
+          maixcdk_build || exit 1
+        else
+          maixcdk_clean || exit 1
+          maixcdk_build "from_zero" || exit 1
+        fi
       else
         maixcdk_build "from_zero" || exit 1
       fi
