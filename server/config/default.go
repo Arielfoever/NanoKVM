@@ -1,6 +1,10 @@
 package config
 
-import "github.com/spf13/viper"
+import (
+	"log"
+
+	"github.com/spf13/viper"
+)
 
 var defaultConfig = &Config{
 	Proto: "http",
@@ -45,7 +49,12 @@ func checkDefaultValue() {
 	storeMaxTerminalSessions(instance.Terminal.MaxSessions)
 
 	if instance.JWT.SecretKey == "" {
-		instance.JWT.SecretKey = generateRandomSecretKey()
+		secret, err := loadOrCreateJWTSecret(jwtSecretFile)
+		if err != nil {
+			log.Printf("failed to persist JWT secret: %s", err)
+			secret = generateRandomSecretKey()
+		}
+		instance.JWT.SecretKey = secret
 		instance.JWT.RevokeTokensOnLogout = true
 	}
 
