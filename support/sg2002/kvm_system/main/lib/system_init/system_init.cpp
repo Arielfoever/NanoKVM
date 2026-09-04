@@ -76,6 +76,7 @@ AppInitResult new_app_init(void)
 	if(!init_command("cp -f /kvmapp/system/init.d/S10uuid /etc/init.d/")) return APP_INIT_FAILED;
 	if(!init_command("cp -f /kvmapp/system/init.d/S15kvmhwd /etc/init.d/")) return APP_INIT_FAILED;
 	if(!init_command("cp -f /kvmapp/system/init.d/S16lontium /etc/init.d/")) return APP_INIT_FAILED;
+	if(!init_command("cp -f /kvmapp/system/init.d/S25wifimod /etc/init.d/")) return APP_INIT_FAILED;
 	if(!init_command("cp -f /kvmapp/system/init.d/S30eth /etc/init.d/")) return APP_INIT_FAILED;
 	if(!init_command("cp -f /kvmapp/system/init.d/S31ethwatch /etc/init.d/")) return APP_INIT_FAILED;
 	if(!init_command("cp -f /kvmapp/system/init.d/S50sshd /etc/init.d/")) return APP_INIT_FAILED;
