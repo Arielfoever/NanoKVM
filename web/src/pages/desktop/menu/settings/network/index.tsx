@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import { DNS } from './dns.tsx';
 import { Ethernet } from './ethernet.tsx';
+import { Services } from './services.tsx';
 import { Tls } from './tls.tsx';
 import { Wifi } from './wifi.tsx';
 
@@ -18,6 +19,7 @@ export const Network = () => {
         <Tls />
         <Wifi />
         <Ethernet />
+        <Services />
       </div>
 
       <Divider className="opacity-50" style={{ margin: '32px 0' }} />
