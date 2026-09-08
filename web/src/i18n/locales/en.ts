@@ -521,8 +521,6 @@ const en = {
         imageTip: 'NanoKVM system image version',
         deviceKey: 'Device Key',
         community: 'Community',
-        hostname: 'Hostname',
-        hostnameUpdated: 'Hostname updated. Reboot to apply.',
         ipType: {
           Wired: 'Wired',
           Wireless: 'Wireless',
@@ -574,6 +572,11 @@ const en = {
       },
       device: {
         title: 'Device',
+        identity: {
+          name: 'Hostname',
+          nameDesc: 'Network hostname (applies on reboot); independent from the USB identity',
+          saved: 'Saved'
+        },
         oled: {
           title: 'OLED',
           description: 'Turn off OLED screen after',

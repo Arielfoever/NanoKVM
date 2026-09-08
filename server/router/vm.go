@@ -93,6 +93,11 @@ func vmRouter(r *gin.Engine) {
 	view.GET("/vm/hostname", service.GetHostname)    // Get Hostname
 	device.POST("/vm/hostname", service.SetHostname) // Set Hostname
 
+	device.GET("/vm/device-vendor", service.GetDeviceVendor)   // get USB vendor (manufacturer)
+	device.POST("/vm/device-vendor", service.SetDeviceVendor)  // set USB vendor
+	device.GET("/vm/device-serial", service.GetDeviceSerial)   // get USB serial
+	device.POST("/vm/device-serial", service.SetDeviceSerial)  // set USB serial
+
 	device.POST("/vm/logo", service.SetLogo)         // upload login logo / favicon
 	device.POST("/vm/logo/reset", service.ResetLogo) // restore default logo
 

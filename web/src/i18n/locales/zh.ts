@@ -500,8 +500,6 @@ const zh = {
         imageTip: 'NanoKVM 系统镜像版本',
         deviceKey: '设备码',
         community: '社区',
-        hostname: '主机名',
-        hostnameUpdated: '主机名修改成功，重启后生效',
         ipType: {
           Wired: '有线',
           Wireless: '无线',
@@ -553,6 +551,11 @@ const zh = {
       },
       device: {
         title: '设备',
+        identity: {
+          name: '主机名',
+          nameDesc: '网络主机名（重启后生效），与 USB 身份相互独立',
+          saved: '已保存'
+        },
         oled: {
           title: 'OLED',
           description: '设置 OLED 屏幕自动休眠时间',
