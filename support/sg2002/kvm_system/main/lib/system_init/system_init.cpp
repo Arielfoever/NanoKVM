@@ -78,7 +78,16 @@ AppInitResult new_app_init(void)
 	if(!init_command("cp -f /kvmapp/system/init.d/S16lontium /etc/init.d/")) return APP_INIT_FAILED;
 	if(!init_command("cp -f /kvmapp/system/init.d/S30eth /etc/init.d/")) return APP_INIT_FAILED;
 	if(!init_command("cp -f /kvmapp/system/init.d/S50sshd /etc/init.d/")) return APP_INIT_FAILED;
-	if(!init_command("cp -f /kvmapp/system/init.d/S30wifi /etc/init.d/")) return APP_INIT_FAILED;
+	if(!init_command("cp -f /kvmapp/system/init.d/S50avahi-daemon /etc/init.d/")) return APP_INIT_FAILED;
+	if(!init_command("cp -f /kvmapp/system/init.d/S50ssdpd /etc/init.d/")) return APP_INIT_FAILED;
+	if(!init_command("cp -f /kvmapp/system/init.d/S80dnsmasq /etc/init.d/")) return APP_INIT_FAILED;
+	if(!init_command("cp -f /kvmapp/system/init.d/S96picoclaw /etc/init.d/")) return APP_INIT_FAILED;
+	if(!init_command("cp -f /kvmapp/system/init.d/S97mesh /etc/init.d/")) return APP_INIT_FAILED;
+	if(kvm_wifi_exist()) {
+		if(!init_command("cp -f /kvmapp/system/init.d/S30wifi /etc/init.d/")) return APP_INIT_FAILED;
+	} else {
+		system("rm -f /etc/init.d/S30wifi");
+	}
 	
 	// if exit /etc/init.d/S98tailscaled then cp -f /kvmapp/system/init.d/S98tailscaled /etc/init.d/
 	if(access("/etc/init.d/S98tailscaled", F_OK) == 0){
@@ -98,7 +107,6 @@ AppInitResult new_app_init(void)
 	system("rm -f /etc/init.d/S04backlight");
 	system("rm -f /etc/init.d/S05tp");
 	system("rm -f /etc/init.d/S40bluetoothd");
-	system("rm -f /etc/init.d/S50ssdpd");
 	system("rm -f /etc/init.d/S99*");
 	if(!init_command("rm -f /etc/init.d/S96lontium-hdmi-test /etc/kvm/hdmi_version /etc/kvm/hdmi_mode")) return APP_INIT_FAILED;
 	
