@@ -9,6 +9,7 @@ import { MouseJiggler } from './mouse-jiggler.tsx';
 import { Oled } from './oled.tsx';
 import { Reboot } from './reboot.tsx';
 import { Ssh } from './ssh.tsx';
+import { UsbIdentity } from './usb-identity.tsx';
 import { VirtualDevices } from './virtual-devices.tsx';
 
 export const Device = () => {
@@ -30,6 +31,9 @@ export const Device = () => {
 
         {/* The emulated USB devices are device settings, like the rest of the tab */}
         <VirtualDevices />
+        <Divider className="opacity-50" />
+
+        <UsbIdentity />
         <Divider className="opacity-50" />
 
         <Oled />

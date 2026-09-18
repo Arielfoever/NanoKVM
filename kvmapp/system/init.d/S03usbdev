@@ -16,16 +16,16 @@ configure_usb_macs() {
     fi
 }
 
-# Resolve device name — runtime /etc/kvm/device-name overrides the packaged
-# build-time default (/kvmapp/system/device-name.default); empty result means
-# "use the built-in default" (NanoKVM).
-resolve_device_name() {
-    _name=""
-    [ -f /etc/kvm/device-name ] && _name=$(tr -d '\r\n' < /etc/kvm/device-name)
-    if [ -z "$_name" ] && [ -f /kvmapp/system/device-name.default ]; then
-        _name=$(tr -d '\r\n' < /kvmapp/system/device-name.default)
+# Resolve the USB product string. /boot/usb.product is the explicit override;
+# the packaged default is the OEM fallback. The runtime /etc/kvm/device-name is
+# a hostname and deliberately does not change the USB identity.
+resolve_usb_product() {
+    _product=""
+    [ -f /boot/usb.product ] && _product=$(tr -d '\r\n' < /boot/usb.product)
+    if [ -z "$_product" ] && [ -f /kvmapp/system/device-name.default ]; then
+        _product=$(tr -d '\r\n' < /kvmapp/system/device-name.default)
     fi
-    printf '%s' "$_name"
+    printf '%s' "$_product"
 }
 
 # Read a single-line device identity value (vendor/serial) from a file.
@@ -40,8 +40,8 @@ start_usb_dev(){
     echo "usb mode: device"
     cd /sys/kernel/config/usb_gadget
 
-    DEVICE_NAME="$(resolve_device_name)"
-    [ -z "$DEVICE_NAME" ] && DEVICE_NAME="NanoKVM"
+    USB_PRODUCT="$(resolve_usb_product)"
+    [ -z "$USB_PRODUCT" ] && USB_PRODUCT="NanoKVM"
     DEVICE_VENDOR="$(resolve_device_value /etc/kvm/device-vendor)"
     [ -z "$DEVICE_VENDOR" ] && DEVICE_VENDOR="sipeed"
     DEVICE_SERIAL="$(resolve_device_value /etc/kvm/device-serial)"
@@ -54,8 +54,6 @@ start_usb_dev(){
     mkdir g0
     cd g0
 
-    # echo 0x3346 > idVendor
-    # echo 0x1009 > idProduct
     if [ -e /boot/usb.vid ]
     then
         cat /boot/usb.vid > idVendor
@@ -70,15 +68,27 @@ start_usb_dev(){
     fi
 
     mkdir strings/0x409
-    echo "$DEVICE_SERIAL" > strings/0x409/serialnumber
-    echo "$DEVICE_VENDOR" > strings/0x409/manufacturer
-    echo "$DEVICE_NAME" > strings/0x409/product
+    # /boot/usb.* overrides win; /etc/kvm/device-* and the hardware defaults
+    # are the fallbacks so both identity APIs keep working.
+    if [ -e /boot/usb.serial ]
+    then
+        cat /boot/usb.serial > strings/0x409/serialnumber
+    else
+        echo "$DEVICE_SERIAL" > strings/0x409/serialnumber
+    fi
+    if [ -e /boot/usb.manufacturer ]
+    then
+        cat /boot/usb.manufacturer > strings/0x409/manufacturer
+    else
+        echo "$DEVICE_VENDOR" > strings/0x409/manufacturer
+    fi
+    printf '%s\n' "$USB_PRODUCT" > strings/0x409/product
 
     mkdir configs/c.1
     echo 0xE0 > configs/c.1/bmAttributes
     echo 120 > configs/c.1/MaxPower
     mkdir configs/c.1/strings/0x409
-    echo "$DEVICE_NAME" >  configs/c.1/strings/0x409/configuration
+    echo "$USB_PRODUCT" >  configs/c.1/strings/0x409/configuration
 
     # Use the chip UID for the device MAC and the fallback host MAC.
     usb_uid_hash=$(sha512sum /sys/class/cvi-base/base_uid)
@@ -200,7 +210,7 @@ start_usb_dev(){
                     echo 0 > functions/mass_storage.disk0/lun.0/ro
             fi
             echo 0 > functions/mass_storage.disk0/lun.0/cdrom
-            echo "$DEVICE_NAME USB Mass Storage0520" > functions/mass_storage.disk0/lun.0/inquiry_string
+            echo "$USB_PRODUCT USB Mass Storage0520" > functions/mass_storage.disk0/lun.0/inquiry_string
             disk=$(cat /boot/usb.disk0)
             if [ -z "${disk}" ]
             then

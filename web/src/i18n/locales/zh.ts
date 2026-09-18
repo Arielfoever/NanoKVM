@@ -153,6 +153,7 @@ const zh = {
       dropdownFrench: '法语',
       dropdownRussian: '俄语',
       dropdownSpanish: '西班牙语',
+      dropdownJapanese: '日语',
       shortcut: {
         title: '快捷键',
         custom: '自定义',
@@ -614,6 +615,25 @@ const zh = {
         diskDesc: '在远程主机中挂载虚拟U盘',
         network: '虚拟网卡',
         networkDesc: '在远程主机中挂载虚拟网卡',
+        usbIdentity: {
+          title: 'USB 身份',
+          description:
+            '自定义 USB gadget 对主机报告的 VID/PID 和描述符字符串；这些值优先于旧的设备身份默认值。',
+          tooltip:
+            '部分主机依据 USB 设备身份进行自动配置。修改这些字段不会影响 KVM 功能；NanoKVM 默认以通用 HID 设备标识自身。',
+          vendorId: '厂商 ID',
+          productId: '产品 ID',
+          manufacturer: '厂商',
+          product: '产品名称',
+          serial: '序列号',
+          reset: '恢复默认',
+          applyNote:
+            '修改后主机会重新枚举 USB gadget；恢复默认会删除覆盖值，回退到旧配置或出厂值。',
+          invalidId: '厂商/产品 ID 必须是 4 位十六进制，例如 0x3346',
+          invalidString: '必须为 0-32 个可打印 ASCII 字符',
+          saved: 'USB 身份已更新',
+          saveFailed: 'USB 身份更新失败'
+        },
         reboot: '重新启动',
         rebootDesc: '您确定要重新启动 NanoKVM 吗？',
         okBtn: '是',
@@ -1061,6 +1081,15 @@ const zh = {
       toggle: '切换全屏'
     },
     menu: {
+      more: '更多',
+      less: '更少',
+      files: '文件',
+      ai: 'AI',
+      fullscreen: '全屏',
+      hide: '隐藏',
+      keyboardTools: '按键',
+      wol: 'WOL',
+      mobileControls: '控制台控制',
       collapse: '收起',
       expand: '展开'
     }

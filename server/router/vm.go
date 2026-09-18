@@ -53,6 +53,9 @@ func vmRouter(r *gin.Engine) {
 	terminal.POST("/vm/script/run", service.RunScript)       // run script
 	terminal.DELETE("/vm/script", service.DeleteScript)      // delete script
 
+	device.GET("/vm/usb-identity", service.GetUsbIdentity)  // get USB gadget VID/PID and string descriptors
+	device.POST("/vm/usb-identity", service.SetUsbIdentity) // set USB gadget VID/PID and string descriptors
+
 	// The emulated USB devices are device settings, not media or network ones:
 	// the virtual disk hands the raw data partition to the target machine and the
 	// RNDIS adapter hands it a network interface, so neither belongs to the

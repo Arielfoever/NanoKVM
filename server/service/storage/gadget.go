@@ -42,6 +42,12 @@ const (
 
 const (
 	usbProductName = "NanoKVM"
+	// The USB product string follows the same source as the boot script:
+	// /boot/usb.product first, then the packaged device-name default. The
+	// runtime /etc/kvm/device-name is intentionally not consulted here: the
+	// hostname is a network name, not a USB identity.
+	bootUSBProductFile    = "/boot/usb.product"
+	defaultDeviceNameFile = "/kvmapp/system/device-name.default"
 	// The SCSI inquiry product field holds 16 bytes, the USB product string 126.
 	inquiryProductSize = 16
 	usbProductSize     = 126
@@ -178,7 +184,7 @@ func eject() error {
 	if err := writeLunAttr(lunInquiry, inquiryData("USB Mass Storage")); err != nil {
 		log.Warnf("restore inquiry string failed: %s", err)
 	}
-	if err := writeLunAttr(usbProductAttr, usbProductName); err != nil {
+	if err := writeLunAttr(usbProductAttr, configuredUSBProduct()); err != nil {
 		log.Warnf("restore usb product failed: %s", err)
 	}
 	if err := writeLunAttr(lunROFlag, boolAttr(false)); err != nil {
@@ -266,13 +272,42 @@ func mediumProduct(backing string, cdrom bool) string {
 }
 
 // mediumDeviceName is the USB product string, which the target machine shows
-// as the device name. The shared partition keeps the one it was built with.
+// as the device name. An image is named after its file; the shared partition
+// keeps the configured product name.
 func mediumDeviceName(backing string) string {
 	if name := imageMediumName(backing); name != "" {
 		return cutName(name, usbProductSize)
 	}
 
+	return configuredUSBProduct()
+}
+
+// configuredUSBProduct resolves the product string the gadget should show when
+// it is not presenting an image. It mirrors S03usbdev/S03usbhid: the /boot
+// override wins, then the packaged device-name default, then NanoKVM.
+func configuredUSBProduct() string {
+	return configuredUSBProductFrom(bootUSBProductFile, defaultDeviceNameFile)
+}
+
+func configuredUSBProductFrom(paths ...string) string {
+	for _, path := range paths {
+		if value := readUSBProductFile(path); value != "" {
+			return value
+		}
+	}
 	return usbProductName
+}
+
+func readUSBProductFile(path string) string {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return ""
+	}
+	value := strings.TrimSpace(string(data))
+	if value == "" {
+		return ""
+	}
+	return cutName(value, usbProductSize)
 }
 
 // imageMediumName is the name a mounted image is shown under: its file name
