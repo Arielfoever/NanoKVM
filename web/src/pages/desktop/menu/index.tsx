@@ -5,6 +5,7 @@ import clsx from 'clsx';
 import { useAtomValue } from 'jotai';
 import { GripVerticalIcon } from 'lucide-react';
 import Draggable, { DraggableData, DraggableEvent } from 'react-draggable';
+import { useMediaQuery } from 'react-responsive';
 
 import {
   keyboardLedStatusVisibleAtom,
@@ -17,6 +18,7 @@ import { useMenuVisibility } from '@/hooks/useMenuVisibility.ts';
 import { KeyboardLedStatus } from '../keyboard-led-status';
 import { Fullscreen } from './fullscreen';
 import { Keyboard } from './keyboard';
+import { MobileMenu } from './mobile-menu';
 import { Mouse } from './mouse';
 import { Collapse, Expand } from './operations';
 import { Picoclaw } from './picoclaw';
@@ -30,7 +32,7 @@ import { Terminal } from './terminal';
 import { Wol } from './wol';
 import { Recorder } from './recorder';
 
-export const Menu = () => {
+const DesktopMenu = () => {
   const nodeRef = useRef<HTMLDivElement | null>(null);
   const { hasPermission } = useAuth();
   // Every media grant implies reading the library, so this alone decides whether
@@ -41,6 +43,9 @@ export const Menu = () => {
   const canAi = hasPermission('ai');
   const canPower = hasPermission('power');
   const canDevice = hasPermission('device');
+  // showSaveFilePicker is required to stream the recording to disk. It is
+  // absent on HTTP, Firefox and Safari, where the button would do nothing.
+  const canRecord = 'showSaveFilePicker' in window;
 
   const menuDisabledItems = useAtomValue(menuDisabledItemsAtom);
   const menuCloseSignal = useAtomValue(menuCloseSignalAtom);
@@ -137,7 +142,7 @@ export const Menu = () => {
               <Divider type="vertical" />
             )}
 
-            {!menuDisabledItems.includes('recorder') && (
+            {canRecord && !menuDisabledItems.includes('recorder') && (
               <>
                 <Recorder />
                 <Divider type="vertical" />
@@ -176,4 +181,9 @@ export const Menu = () => {
       </div>
     </Draggable>
   );
+};
+
+export const Menu = () => {
+  const isMobile = useMediaQuery({ maxWidth: 849 });
+  return isMobile ? <MobileMenu /> : <DesktopMenu />;
 };
