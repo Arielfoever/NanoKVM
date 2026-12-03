@@ -1,16 +1,16 @@
 #!/bin/sh
 # kvmhwd hid only
 
-# Resolve device name — runtime /etc/kvm/device-name overrides the packaged
-# build-time default (/kvmapp/system/device-name.default); empty result means
-# "use the built-in default" (NanoKVM).
-resolve_device_name() {
-    _name=""
-    [ -f /etc/kvm/device-name ] && _name=$(tr -d '\r\n' < /etc/kvm/device-name)
-    if [ -z "$_name" ] && [ -f /kvmapp/system/device-name.default ]; then
-        _name=$(tr -d '\r\n' < /kvmapp/system/device-name.default)
+# Resolve the USB product string. /boot/usb.product is the explicit override;
+# the packaged default is the OEM fallback. The runtime /etc/kvm/device-name is
+# a hostname and deliberately does not change the USB identity.
+resolve_usb_product() {
+    _product=""
+    [ -f /boot/usb.product ] && _product=$(tr -d '\r\n' < /boot/usb.product)
+    if [ -z "$_product" ] && [ -f /kvmapp/system/device-name.default ]; then
+        _product=$(tr -d '\r\n' < /kvmapp/system/device-name.default)
     fi
-    printf '%s' "$_name"
+    printf '%s' "$_product"
 }
 
 # Read a single-line device identity value (vendor/serial) from a file.
@@ -25,11 +25,15 @@ start_usb_dev(){
     echo "usb mode: device"
     cd /sys/kernel/config/usb_gadget
 
-    DEVICE_NAME="$(resolve_device_name)"
-    [ -z "$DEVICE_NAME" ] && DEVICE_NAME="NanoKVM"
+    USB_PRODUCT="$(resolve_usb_product)"
+    [ -z "$USB_PRODUCT" ] && USB_PRODUCT="NanoKVM"
     DEVICE_VENDOR="$(resolve_device_value /etc/kvm/device-vendor)"
     [ -z "$DEVICE_VENDOR" ] && DEVICE_VENDOR="sipeed"
     DEVICE_SERIAL="$(resolve_device_value /etc/kvm/device-serial)"
+    if [ -z "$DEVICE_SERIAL" ]; then
+        # Stable per-device serial derived from the SoC unique ID.
+        DEVICE_SERIAL=$(cat /sys/class/cvi-base/base_uid 2>/dev/null | sed 's/^UID: *//' | tr -d ' \t\r\n')
+    fi
     [ -z "$DEVICE_SERIAL" ] && DEVICE_SERIAL="0123456789ABCDEF"
 
     mkdir g0
@@ -52,15 +56,27 @@ start_usb_dev(){
         echo 0x1009 > idProduct
     fi
     mkdir strings/0x409
-    echo "$DEVICE_SERIAL" > strings/0x409/serialnumber
-    echo "$DEVICE_VENDOR" > strings/0x409/manufacturer
-    echo "$DEVICE_NAME" > strings/0x409/product
+    # /boot/usb.* overrides win; /etc/kvm/device-* and the hardware defaults
+    # are the fallbacks so both identity APIs keep working in HID-only mode.
+    if [ -e /boot/usb.serial ]
+    then
+        cat /boot/usb.serial > strings/0x409/serialnumber
+    else
+        echo "$DEVICE_SERIAL" > strings/0x409/serialnumber
+    fi
+    if [ -e /boot/usb.manufacturer ]
+    then
+        cat /boot/usb.manufacturer > strings/0x409/manufacturer
+    else
+        echo "$DEVICE_VENDOR" > strings/0x409/manufacturer
+    fi
+    printf '%s\n' "$USB_PRODUCT" > strings/0x409/product
 
     mkdir configs/c.1
     echo 0xA0 > configs/c.1/bmAttributes
     echo 200 > configs/c.1/MaxPower
     mkdir configs/c.1/strings/0x409
-    echo "$DEVICE_NAME" >  configs/c.1/strings/0x409/configuration
+    echo "$USB_PRODUCT" >  configs/c.1/strings/0x409/configuration
 
     # keyboard
     mkdir functions/hid.GS0
