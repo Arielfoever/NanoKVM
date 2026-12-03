@@ -93,6 +93,8 @@ func vmRouter(r *gin.Engine) {
 	view.GET("/vm/hostname", service.GetHostname)    // Get Hostname
 	device.POST("/vm/hostname", service.SetHostname) // Set Hostname
 
+	device.GET("/vm/diagnostics", service.GetDiagnostics) // read-only diagnostics
+
 	base.GET("/vm/web-title", service.GetWebTitle)    // Get web title
 	device.POST("/vm/web-title", service.SetWebTitle) // Set web title
 
