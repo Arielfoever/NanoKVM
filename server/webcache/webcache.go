@@ -27,6 +27,21 @@ func Headers(root string) gin.HandlerFunc {
 		switch {
 		case requestPath == "/" || requestPath == "/index.html":
 			c.Header("Cache-Control", "no-cache")
+		case requestPath == "/sipeed.ico":
+			// The login logo and favicon are replaceable at runtime, so the
+			// browser has to revalidate instead of keeping the previous image.
+			//
+			// The file name is fixed but the bytes are user-supplied. Older
+			// uploads may still be SVG, and the build uses a Go release whose
+			// MIME table has no .ico entry: without a pinned type the static
+			// handler sniffs the body and an XML prolog turns it into text/xml,
+			// which a browser runs as a same-origin document. Pin the type,
+			// forbid sniffing and keep the response inert even if it is opened
+			// directly.
+			c.Header("Cache-Control", "no-cache")
+			c.Header("Content-Type", "image/x-icon")
+			c.Header("X-Content-Type-Options", "nosniff")
+			c.Header("Content-Security-Policy", "default-src 'none'; sandbox")
 		case strings.HasPrefix(requestPath, "/assets/") && assetExists(root, requestPath):
 			c.Header("Cache-Control", "public, max-age=31536000, immutable")
 		}

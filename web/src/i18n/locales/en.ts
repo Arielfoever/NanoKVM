@@ -521,6 +521,15 @@ const en = {
       },
       appearance: {
         title: 'Appearance',
+        logo: {
+          title: 'Logo',
+          description: 'Login page logo + favicon (png/jpg/gif/ico, max 1 MiB)',
+          upload: 'Upload',
+          reset: 'Reset',
+          saved: 'Logo updated',
+          uploadFailed: 'Upload failed',
+          resetFailed: 'Reset failed'
+        },
         display: 'Display',
         language: 'Language',
         languageDesc: 'Select the language for the interface',

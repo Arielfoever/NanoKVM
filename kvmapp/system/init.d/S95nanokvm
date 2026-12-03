@@ -172,6 +172,21 @@ ensure_iptables_rule() {
     iptables -C "$@" 2>/dev/null || iptables -A "$@"
 }
 
+# /boot/logo.ico is the persistent custom logo (uploaded via the Appearance
+# tab). Re-apply it to the packaged copy after an update and at boot, and back
+# up the packaged default once so reset can restore it.
+apply_logo() {
+    web_dir=/kvmapp/server/web
+    if [ -f /boot/logo.ico ]; then
+        if [ ! -f "$web_dir/original.ico" ]; then
+            mv "$web_dir/sipeed.ico" "$web_dir/original.ico"
+        fi
+        cp /boot/logo.ico "$web_dir/sipeed.ico"
+    elif [ -f "$web_dir/original.ico" ]; then
+        mv "$web_dir/original.ico" "$web_dir/sipeed.ico"
+    fi
+}
+
 case "$1" in
   maintenance-check)
     [ "$2" = 1 ] || exit 1
@@ -201,15 +216,7 @@ case "$1" in
     ensure_iptables_rule OUTPUT -o eth0 -p tcp --dport 22   -m state --state ESTABLISHED -j ACCEPT
     ensure_iptables_rule OUTPUT -o eth0 -p tcp --sport 8000 -m state --state ESTABLISHED -j DROP
 
-    web_dir=/kvmapp/server/web
-    if [ -f /boot/logo.ico ]; then
-        if [ ! -f "$web_dir/original.ico" ]; then
-            mv "$web_dir/sipeed.ico" "$web_dir/original.ico"
-            cp /boot/logo.ico "$web_dir/sipeed.ico"
-        fi
-    elif [ -f "$web_dir/original.ico" ]; then
-        mv "$web_dir/original.ico" "$web_dir/sipeed.ico"
-    fi
+    apply_logo
 
     start_services || exit 1
    ;;
@@ -221,6 +228,7 @@ case "$1" in
 
   restart)
     stop_services || exit 1
+    apply_logo
     start_services || exit 1
 
     sync
