@@ -73,36 +73,6 @@ stop_services() {
     stop_process NanoKVM-Server && stop_process kvm_system
 }
 
-# Services became opt-in through /etc/kvm/enable-* flags. Devices that upgrade
-# from a firmware where they started unconditionally must keep their previous
-# behaviour, otherwise mDNS, PicoClaw and especially Tailscale silently stop
-# starting after the update (remote management could be lost). Detect the old
-# unguarded init scripts before kvm_system replaces them and seed the flags
-# exactly once.
-migrate_service_flags() {
-    [ -e /etc/kvm/.service-flags-migrated ] && return 0
-    mkdir -p /etc/kvm || return 1
-
-    seed_flag() {
-        script=$1
-        flag=$2
-        guard=$3
-        [ -f "$script" ] || return 0
-        grep -q "$guard" "$script" 2>/dev/null && return 0
-        [ -e "$flag" ] || touch "$flag"
-    }
-
-    seed_flag /etc/init.d/S50avahi-daemon /etc/kvm/enable-avahi enable-avahi
-    seed_flag /etc/init.d/S50ssdpd /etc/kvm/enable-ssdpd enable-ssdpd
-    [ -f /etc/dnsmasq.conf ] && seed_flag /etc/init.d/S80dnsmasq /etc/kvm/enable-dnsmasq enable-dnsmasq
-    # PicoClaw and Tailscale are downloaded on demand: only preserve their
-    # enablement when the user actually installed them.
-    [ -x /usr/bin/picoclaw ] && seed_flag /etc/init.d/S96picoclaw /etc/kvm/enable-picoclaw enable-picoclaw
-    seed_flag /etc/init.d/S98tailscaled /etc/kvm/enable-tailscale enable-tailscale
-
-    touch /etc/kvm/.service-flags-migrated
-}
-
 # The stock format prints one address or "--" on the row for a single probe.
 i2c_reply() {
     i2cdetect -ry 4 "$1" "$1" | awk 'NF == 2 {print $2}'
@@ -245,8 +215,6 @@ case "$1" in
    ;;
 
   start)
-    migrate_service_flags
-
     # Configurable device name. When set, it becomes the hostname (prefix +
     # /etc/hostname + /etc/hosts + live hostname). Empty/absent keeps the
     # stock "kvm" prefix behavior.

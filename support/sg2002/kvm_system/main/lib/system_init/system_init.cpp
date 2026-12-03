@@ -2,7 +2,11 @@
 #include "system_init.h"
 
 #include <errno.h>
+#include <fcntl.h>
+#include <stdio.h>
+#include <string.h>
 #include <sys/stat.h>
+#include <unistd.h>
 
 using namespace maix;
 using namespace maix::sys;
@@ -54,8 +58,58 @@ static bool init_command(const char *command)
 	return false;
 }
 
+// Services used to start unconditionally. Their init scripts are now guarded by
+// /etc/kvm/enable-* flags, so seed those flags once for devices that upgrade
+// from unguarded firmware; otherwise mDNS, PicoClaw and especially Tailscale
+// would silently stop starting after the update (remote access could be lost).
+// Runs before the new init scripts are copied over the old ones, so an upgrade
+// can still recognise the pre-update scripts.
+static bool script_unguarded(const char *path, const char *guard)
+{
+    FILE *fp = fopen(path, "r");
+    if(fp == NULL) return false;
+    char line[256];
+    bool guarded = false;
+    while(fgets(line, sizeof(line), fp) != NULL){
+        if(strstr(line, guard) != NULL){ guarded = true; break; }
+    }
+    fclose(fp);
+    return !guarded;
+}
+
+static void seed_service_flag(const char *script, const char *flag, const char *guard)
+{
+    if(access(script, F_OK) != 0) return;
+    if(!script_unguarded(script, guard)) return;
+    int fd = open(flag, O_WRONLY | O_CREAT, 0644);
+    if(fd >= 0) close(fd);
+}
+
+static void migrate_service_flags(void)
+{
+    const char *marker = "/etc/kvm/.service-flags-migrated";
+    if(access(marker, F_OK) == 0) return;
+    mkdir("/etc/kvm", 0755);
+
+    seed_service_flag("/etc/init.d/S50avahi-daemon", "/etc/kvm/enable-avahi", "enable-avahi");
+    seed_service_flag("/etc/init.d/S50ssdpd", "/etc/kvm/enable-ssdpd", "enable-ssdpd");
+    if(access("/etc/dnsmasq.conf", F_OK) == 0){
+        seed_service_flag("/etc/init.d/S80dnsmasq", "/etc/kvm/enable-dnsmasq", "enable-dnsmasq");
+    }
+    // PicoClaw and Tailscale are downloaded on demand: only preserve their
+    // enablement when the user actually installed them.
+    if(access("/usr/bin/picoclaw", X_OK) == 0){
+        seed_service_flag("/etc/init.d/S96picoclaw", "/etc/kvm/enable-picoclaw", "enable-picoclaw");
+    }
+    seed_service_flag("/etc/init.d/S98tailscaled", "/etc/kvm/enable-tailscale", "enable-tailscale");
+
+    int fd = open(marker, O_WRONLY | O_CREAT, 0644);
+    if(fd >= 0) close(fd);
+}
+
 AppInitResult new_app_init(void)
 {
+	migrate_service_flags();
 	if(!init_command("/kvmapp/system/update-lontium-firmware.sh")) return APP_INIT_FAILED;
 	// Apply changed board setup on the next boot, before loading the receiver.
 	// This also releases any GPIOs exported by the old S15kvmhwd.
