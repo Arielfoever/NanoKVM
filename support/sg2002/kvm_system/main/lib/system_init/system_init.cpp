@@ -82,12 +82,9 @@ AppInitResult new_app_init(void)
 	if(!init_command("cp -f /kvmapp/system/init.d/S50ssdpd /etc/init.d/")) return APP_INIT_FAILED;
 	if(!init_command("cp -f /kvmapp/system/init.d/S80dnsmasq /etc/init.d/")) return APP_INIT_FAILED;
 	if(!init_command("cp -f /kvmapp/system/init.d/S96picoclaw /etc/init.d/")) return APP_INIT_FAILED;
-	if(!init_command("cp -f /kvmapp/system/init.d/S97mesh /etc/init.d/")) return APP_INIT_FAILED;
-	if(kvm_wifi_exist()) {
-		if(!init_command("cp -f /kvmapp/system/init.d/S30wifi /etc/init.d/")) return APP_INIT_FAILED;
-	} else {
-		system("rm -f /etc/init.d/S30wifi");
-	}
+	// Install the Wi-Fi script on all boards; S30wifi skips startup when wlan0
+	// is absent (a board may gain a Wi-Fi module later without a new image).
+	if(!init_command("cp -f /kvmapp/system/init.d/S30wifi /etc/init.d/")) return APP_INIT_FAILED;
 	
 	// if exit /etc/init.d/S98tailscaled then cp -f /kvmapp/system/init.d/S98tailscaled /etc/init.d/
 	if(access("/etc/init.d/S98tailscaled", F_OK) == 0){
