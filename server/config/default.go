@@ -56,6 +56,10 @@ func checkDefaultValue() {
 		}
 		instance.JWT.SecretKey = secret
 		instance.JWT.RevokeTokensOnLogout = true
+	} else if err := storeJWTSecret(jwtSecretFile, instance.JWT.SecretKey); err != nil {
+		// A key from the legacy server.yaml keeps working; the next
+		// configuration write clears it from that file.
+		log.Printf("failed to migrate JWT secret to %s: %s", jwtSecretFile, err)
 	}
 
 	if instance.JWT.RefreshTokenDuration == 0 {

@@ -75,3 +75,44 @@ func loadOrCreateJWTSecret(path string) (string, error) {
 	removeTemporary = false
 	return secret, nil
 }
+
+// storeJWTSecret persists a signing key with owner-only permissions. It is
+// also used to migrate a secret configured in the legacy server.yaml file so
+// existing sessions survive the move to /etc/kvm/.jwt_secret.
+func storeJWTSecret(path string, secret string) error {
+	if secret == "" {
+		return nil
+	}
+
+	dir := filepath.Dir(path)
+	if err := os.MkdirAll(dir, 0o700); err != nil {
+		return err
+	}
+
+	temp, err := os.CreateTemp(dir, ".jwt_secret.XXXXXX")
+	if err != nil {
+		return err
+	}
+	tempName := temp.Name()
+	defer func() {
+		_ = os.Remove(tempName)
+	}()
+
+	if err := temp.Chmod(0o600); err != nil {
+		_ = temp.Close()
+		return err
+	}
+	if _, err := temp.WriteString(secret); err != nil {
+		_ = temp.Close()
+		return err
+	}
+	if err := temp.Sync(); err != nil {
+		_ = temp.Close()
+		return err
+	}
+	if err := temp.Close(); err != nil {
+		return err
+	}
+
+	return os.Rename(tempName, path)
+}
