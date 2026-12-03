@@ -63,6 +63,52 @@ func usbIdentityFields(req *proto.SetUsbIdentityReq) []usbIdentityField {
 	}
 }
 
+// readChipUID returns the SoC unique id used as the default USB serial.
+func readChipUID() string {
+	data, err := os.ReadFile("/sys/class/cvi-base/base_uid")
+	if err != nil {
+		return ""
+	}
+	value := strings.TrimSpace(string(data))
+	value = strings.TrimPrefix(value, "UID:")
+	value = strings.NewReplacer(" ", "", "\t", "", "\r", "", "\n", "").Replace(value)
+	return value
+}
+
+// effectiveFieldFallback is the value S03usbdev/S03usbhid derive when no
+// /boot/usb.* override exists. It keeps the UI in sync with what the target
+// machine actually sees: the packaged product default, the legacy device
+// vendor/serial files, and the chip UID serial.
+func effectiveFieldFallback(path string) string {
+	switch path {
+	case usbManufacturerFile:
+		if data, err := os.ReadFile(DeviceVendorFile); err == nil {
+			if value := strings.TrimSpace(string(data)); value != "" {
+				return value
+			}
+		}
+		return defaultUsbManufacturer
+	case usbProductFile:
+		if data, err := os.ReadFile(DeviceNameDefaultFile); err == nil {
+			if value := strings.TrimSpace(string(data)); value != "" {
+				return value
+			}
+		}
+		return defaultUsbProduct
+	case usbSerialFile:
+		if data, err := os.ReadFile(DeviceSerialFile); err == nil {
+			if value := strings.TrimSpace(string(data)); value != "" {
+				return value
+			}
+		}
+		if uid := readChipUID(); uid != "" {
+			return uid
+		}
+		return defaultUsbSerial
+	}
+	return ""
+}
+
 func readUsbField(path, fallback string) (value string, isCustom bool) {
 	data, err := os.ReadFile(path)
 	if err != nil {
@@ -78,16 +124,16 @@ func readUsbField(path, fallback string) (value string, isCustom bool) {
 }
 
 // GetUsbIdentity returns the VID/PID and USB string descriptors the HID
-// gadget currently identifies itself with, falling back to NanoKVM defaults
-// for any field that has no /boot override.
+// gadget currently identifies itself with, falling back to the packaged and
+// legacy defaults for any field that has no /boot override.
 func (s *Service) GetUsbIdentity(c *gin.Context) {
 	var rsp proto.Response
 
 	vendorID, vendorCustom := readUsbField(usbVendorFile, defaultUsbVendorID)
 	productID, productCustom := readUsbField(usbProductIDFile, defaultUsbProductID)
-	manufacturer, manufacturerCustom := readUsbField(usbManufacturerFile, defaultUsbManufacturer)
-	product, productNameCustom := readUsbField(usbProductFile, defaultUsbProduct)
-	serial, serialCustom := readUsbField(usbSerialFile, defaultUsbSerial)
+	manufacturer, manufacturerCustom := readUsbField(usbManufacturerFile, effectiveFieldFallback(usbManufacturerFile))
+	product, productNameCustom := readUsbField(usbProductFile, effectiveFieldFallback(usbProductFile))
+	serial, serialCustom := readUsbField(usbSerialFile, effectiveFieldFallback(usbSerialFile))
 
 	rsp.OkRspWithData(c, &proto.GetUsbIdentityRsp{
 		VendorID:     vendorID,
@@ -99,6 +145,48 @@ func (s *Service) GetUsbIdentity(c *gin.Context) {
 	})
 
 	log.Debugf("get usb identity success")
+}
+
+type usbIdentityChange struct {
+	path  string
+	value string
+	reset bool
+}
+
+// planUsbIdentityChanges compares the submitted form with the effective
+// values and returns only the files that actually have to change. An empty
+// field removes an existing /boot override; an unchanged fallback value is
+// not persisted as an override.
+func planUsbIdentityChanges(fields []usbIdentityField) []usbIdentityChange {
+	var changes []usbIdentityChange
+	for _, f := range fields {
+		_, err := os.Stat(f.path)
+		custom := err == nil
+		effective := f.fallback
+		if custom {
+			if data, err := os.ReadFile(f.path); err == nil {
+				effective = strings.TrimSpace(string(data))
+			}
+		} else {
+			effective = effectiveFieldFallback(f.path)
+			if effective == "" {
+				effective = f.fallback
+			}
+		}
+
+		if f.value == "" {
+			if !custom {
+				continue
+			}
+			changes = append(changes, usbIdentityChange{path: f.path, reset: true})
+			continue
+		}
+		if f.value == effective {
+			continue
+		}
+		changes = append(changes, usbIdentityChange{path: f.path, value: f.value})
+	}
+	return changes
 }
 
 // SetUsbIdentity updates the VID/PID and USB string descriptors the HID
@@ -127,27 +215,24 @@ func (s *Service) SetUsbIdentity(c *gin.Context) {
 		}
 	}
 
-	for _, f := range fields {
-		if f.value == "" {
-			if err := os.Remove(f.path); err != nil && !os.IsNotExist(err) {
-				rsp.ErrRsp(c, -3, "reset failed")
-				return
-			}
-			continue
-		}
-
-		if err := os.WriteFile(f.path, []byte(f.value), 0o644); err != nil {
-			rsp.ErrRsp(c, -4, "write failed")
-			return
-		}
+	// The form submits the values it displays. A displayed value that is still
+	// the device default must not be persisted as an explicit override: that
+	// would, for example, pin the USB serial to 0123456789ABCDEF and override
+	// the chip-UID serial that main derives for every device.
+	changes := planUsbIdentityChanges(fields)
+	if len(changes) == 0 {
+		rsp.OkRsp(c)
+		log.Debugf("usb identity unchanged; gadget not restarted")
+		return
 	}
 
 	// Re-arming the gadget drops and re-attaches the emulated USB disk. While
 	// the raw data partition is handed to the target machine the host may have
 	// it mounted; a re-enumeration at that point can corrupt it. Take the
-	// media transition lock first, then check: the mount flow in
-	// UpdateVirtualDevice takes the same lock, so the state cannot change
-	// between the check and the restart.
+	// media transition lock first, re-check, and only then write the files:
+	// a refused request must not leave a new identity behind that applies on
+	// the next boot. The mount flow in UpdateVirtualDevice takes the same
+	// lock, so the state cannot change between the check and the restart.
 	unlock, err := storage.LockVirtualDiskTransition()
 	if err != nil {
 		rsp.ErrRsp(c, -6, err.Error())
@@ -158,6 +243,20 @@ func (s *Service) SetUsbIdentity(c *gin.Context) {
 	if diskAttached() {
 		rsp.ErrRsp(c, -6, "detach the virtual disk before changing the USB identity")
 		return
+	}
+
+	for _, change := range changes {
+		if change.reset {
+			if err := os.Remove(change.path); err != nil && !os.IsNotExist(err) {
+				rsp.ErrRsp(c, -3, "reset failed")
+				return
+			}
+			continue
+		}
+		if err := os.WriteFile(change.path, []byte(change.value), 0o644); err != nil {
+			rsp.ErrRsp(c, -4, "write failed")
+			return
+		}
 	}
 
 	// get_boot files live on a FAT partition without a journal; make the new

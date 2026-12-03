@@ -20,6 +20,7 @@ export const UsbIdentity = () => {
   const { t } = useTranslation();
 
   const [form, setForm] = useState(emptyForm);
+  const [saved, setSaved] = useState(emptyForm);
   const [isCustom, setIsCustom] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
@@ -38,13 +39,15 @@ export const UsbIdentity = () => {
         return;
       }
 
-      setForm({
+      const nextForm = {
         vendorId: rsp.data.vendorId,
         productId: rsp.data.productId,
         manufacturer: rsp.data.manufacturer,
         product: rsp.data.product,
         serial: rsp.data.serial
-      });
+      };
+      setForm(nextForm);
+      setSaved(nextForm);
       setIsCustom(rsp.data.isCustom);
     } catch (err) {
       console.log(err);
@@ -73,6 +76,7 @@ export const UsbIdentity = () => {
 
   async function submit(next = form) {
     if (isSaving || !validate()) return;
+    if (JSON.stringify(next) === JSON.stringify(saved)) return;
     setIsSaving(true);
 
     try {
