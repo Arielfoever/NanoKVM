@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
+	"regexp"
 	"strings"
 
 	"NanoKVM-Server/proto"
@@ -12,11 +13,19 @@ import (
 	log "github.com/sirupsen/logrus"
 )
 
+// A hostname is written to /etc/hostname, /boot/hostname and /etc/kvm/device-name,
+// and is substituted into /etc/hosts by the boot script. It is a network name
+// only; the USB product string is controlled separately by the USB identity
+// settings. Restrict it to the RFC 1123 character set so it can never carry
+// sed/awk metacharacters or spaces.
+var hostnamePattern = regexp.MustCompile(`^[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?$`)
+
 const (
-	BootHostnameFile = "/boot/hostname"
-	EtcHostname      = "/etc/hostname"
-	EtcHosts         = "/etc/hosts"
-	DeviceNameFile   = "/etc/kvm/device-name"
+	BootHostnameFile      = "/boot/hostname"
+	EtcHostname           = "/etc/hostname"
+	EtcHosts              = "/etc/hosts"
+	DeviceNameFile        = "/etc/kvm/device-name"
+	DeviceNameDefaultFile = "/kvmapp/system/device-name.default"
 )
 
 func (s *Service) SetHostname(c *gin.Context) {
@@ -28,6 +37,11 @@ func (s *Service) SetHostname(c *gin.Context) {
 		return
 	}
 
+	if !hostnamePattern.MatchString(req.Hostname) {
+		rsp.ErrRsp(c, -1, "invalid hostname")
+		return
+	}
+
 	dataRead, err := os.ReadFile(EtcHostname)
 	if err != nil {
 		rsp.ErrRsp(c, -1, "read Hostname failed")
@@ -36,7 +50,7 @@ func (s *Service) SetHostname(c *gin.Context) {
 
 	oldHostname := strings.Replace(string(dataRead), "\n", "", -1)
 
-	if (oldHostname != req.Hostname) {
+	if oldHostname != req.Hostname {
 		dataRead, err = os.ReadFile(EtcHosts)
 		if err != nil {
 			rsp.ErrRsp(c, -1, "read Hosts failed")
@@ -77,8 +91,8 @@ func (s *Service) SetHostname(c *gin.Context) {
 func (s *Service) GetHostname(c *gin.Context) {
 	var rsp proto.Response
 
-	// /etc/kvm/device-name is the single source of truth (read by the init
-	// scripts for hostname + USB strings); fall back to /etc/hostname.
+	// /etc/kvm/device-name is the single source of truth for the hostname;
+	// fall back to /etc/hostname. It is not a USB product source.
 	data, err := os.ReadFile(DeviceNameFile)
 	if err != nil {
 		data, err = os.ReadFile(EtcHostname)

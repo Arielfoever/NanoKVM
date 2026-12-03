@@ -2,6 +2,7 @@ package vm
 
 import (
 	"os"
+	"regexp"
 	"strings"
 
 	"NanoKVM-Server/proto"
@@ -9,6 +10,11 @@ import (
 	"github.com/gin-gonic/gin"
 	log "github.com/sirupsen/logrus"
 )
+
+// USB string descriptors are written into configfs and into /boot files read
+// by init scripts: printable ASCII, capped like the descriptor limit, and no
+// control characters that could inject shell/sed syntax.
+var deviceUsbStringPattern = regexp.MustCompile(`^[\x20-\x7E]{0,32}$`)
 
 const (
 	DeviceVendorFile = "/etc/kvm/device-vendor"
@@ -36,6 +42,11 @@ func (s *Service) SetDeviceVendor(c *gin.Context) {
 
 	if err := proto.ParseFormRequest(c, &req); err != nil {
 		rsp.ErrRsp(c, -1, "invalid arguments")
+		return
+	}
+
+	if !deviceUsbStringPattern.MatchString(req.Vendor) {
+		rsp.ErrRsp(c, -1, "invalid vendor")
 		return
 	}
 
@@ -69,6 +80,11 @@ func (s *Service) SetDeviceSerial(c *gin.Context) {
 
 	if err := proto.ParseFormRequest(c, &req); err != nil {
 		rsp.ErrRsp(c, -1, "invalid arguments")
+		return
+	}
+
+	if !deviceUsbStringPattern.MatchString(req.Serial) {
+		rsp.ErrRsp(c, -1, "invalid serial")
 		return
 	}
 

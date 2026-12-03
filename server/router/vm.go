@@ -93,10 +93,10 @@ func vmRouter(r *gin.Engine) {
 	view.GET("/vm/hostname", service.GetHostname)    // Get Hostname
 	device.POST("/vm/hostname", service.SetHostname) // Set Hostname
 
-	device.GET("/vm/device-vendor", service.GetDeviceVendor)   // get USB vendor (manufacturer)
-	device.POST("/vm/device-vendor", service.SetDeviceVendor)  // set USB vendor
-	device.GET("/vm/device-serial", service.GetDeviceSerial)   // get USB serial
-	device.POST("/vm/device-serial", service.SetDeviceSerial)  // set USB serial
+	device.GET("/vm/device-vendor", service.GetDeviceVendor)  // get USB vendor (manufacturer)
+	device.POST("/vm/device-vendor", service.SetDeviceVendor) // set USB vendor
+	device.GET("/vm/device-serial", service.GetDeviceSerial)  // get USB serial
+	device.POST("/vm/device-serial", service.SetDeviceSerial) // set USB serial
 
 	device.POST("/vm/logo", service.SetLogo)         // upload login logo / favicon
 	device.POST("/vm/logo/reset", service.ResetLogo) // restore default logo
@@ -106,7 +106,7 @@ func vmRouter(r *gin.Engine) {
 	base.GET("/vm/web-title", service.GetWebTitle)    // Get web title
 	device.POST("/vm/web-title", service.SetWebTitle) // Set web title
 
-	device.GET("/vm/services", service.GetServices)            // get service toggle states
+	base.GET("/vm/services", service.GetServices)              // get service toggle states (read-only)
 	device.POST("/vm/service/enable", service.EnableService)   // enable a service
 	device.POST("/vm/service/disable", service.DisableService) // disable a service
 

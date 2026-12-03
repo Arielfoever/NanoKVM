@@ -225,7 +225,11 @@ case "$1" in
         echo "$DEVICE_NAME" > /etc/hostname
         hostname "$DEVICE_NAME"
         if [ -n "$OLD_HOSTNAME" ] && [ -f /etc/hosts ]; then
-            sed -i "s/$OLD_HOSTNAME/$DEVICE_NAME/g" /etc/hosts
+            # awk -v passes the values as data, not as code, so a hostname
+            # containing sed/awk metacharacters cannot execute commands here.
+            awk -v old="$OLD_HOSTNAME" -v new="$DEVICE_NAME" '
+                { for (i = 1; i <= NF; i++) if ($i == old) $i = new; print }
+            ' /etc/hosts > /etc/hosts.nanokvm.tmp && mv /etc/hosts.nanokvm.tmp /etc/hosts
         fi
     else
         echo -n kvm > /boot/hostname.prefix
