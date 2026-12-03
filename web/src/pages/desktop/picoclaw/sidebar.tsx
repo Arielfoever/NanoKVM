@@ -102,9 +102,10 @@ export const Sidebar = () => {
     isSwitchingAgent ||
     isUninstallingRuntime ||
     isInstallingRuntime;
-  // When picoclaw is disabled (no /etc/kvm/enable-picoclaw), don't offer to
-  // start it — the enable flag is the master switch. Stopping stays available.
-  const runtimeStartDisabled = runtimeActionDisabled || runtimeStatus?.enabled === false;
+  // Starting the runtime also writes /etc/kvm/enable-picoclaw (the master
+  // switch), so never disable the start action merely because the flag is not
+  // there yet: that would lock a fresh or upgraded device out of PicoClaw.
+  const runtimeStartDisabled = runtimeActionDisabled;
   const controlIconClass =
     controlView.severity === 'success'
       ? 'text-emerald-400'

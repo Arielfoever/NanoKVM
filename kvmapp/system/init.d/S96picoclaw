@@ -238,11 +238,9 @@ case "$1" in
     ;;
 
   onboard)
-    # Disabled by default. Enable with: touch /etc/kvm/enable-picoclaw
-    [ -f /etc/kvm/enable-picoclaw ] || {
-      echo "picoclaw disabled (create /etc/kvm/enable-picoclaw to enable)"
-      exit 0
-    }
+    # Onboarding is the explicit, authenticated first-run setup path; it must
+    # run even before the enable flag exists or a fresh device can never be
+    # configured.
     onboard_service
     ;;
 
