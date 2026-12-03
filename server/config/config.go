@@ -46,9 +46,15 @@ func SetTerminalSessionsConfig(value int) error {
 	terminalConfigMu.Lock()
 	defer terminalConfigMu.Unlock()
 
-	conf := *GetInstance()
+	// Persist only what is on disk. The running instance also holds the JWT
+	// signing key loaded from /etc/kvm/.jwt_secret, and marshalling the
+	// in-memory Config would copy that secret into server.yaml.
+	conf, err := Read()
+	if err != nil {
+		return err
+	}
 	conf.Terminal.MaxSessions = value
-	if err := Write(&conf); err != nil {
+	if err := Write(conf); err != nil {
 		return err
 	}
 	instance.Terminal.MaxSessions = value
@@ -118,7 +124,7 @@ func create() {
 
 	_ = os.MkdirAll("/etc/kvm", 0o644)
 
-	file, err = os.OpenFile("/etc/kvm/server.yaml", os.O_WRONLY|os.O_CREATE|os.O_TRUNC, 0o644)
+	file, err = os.OpenFile("/etc/kvm/server.yaml", os.O_WRONLY|os.O_CREATE|os.O_TRUNC, 0o600)
 	if err != nil {
 		log.Printf("open config failed: %s", err)
 		return

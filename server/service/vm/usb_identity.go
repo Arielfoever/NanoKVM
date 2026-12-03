@@ -144,20 +144,21 @@ func (s *Service) SetUsbIdentity(c *gin.Context) {
 
 	// Re-arming the gadget drops and re-attaches the emulated USB disk. While
 	// the raw data partition is handed to the target machine the host may have
-	// it mounted; a re-enumeration at that point can corrupt it. Refuse rather
-	// than risk data loss, and serialize with the media/virtual-disk API so a
-	// concurrent mount cannot race the restart.
-	if diskAttached() {
-		rsp.ErrRsp(c, -6, "detach the virtual disk before changing the USB identity")
-		return
-	}
-
+	// it mounted; a re-enumeration at that point can corrupt it. Take the
+	// media transition lock first, then check: the mount flow in
+	// UpdateVirtualDevice takes the same lock, so the state cannot change
+	// between the check and the restart.
 	unlock, err := storage.LockVirtualDiskTransition()
 	if err != nil {
 		rsp.ErrRsp(c, -6, err.Error())
 		return
 	}
 	defer unlock()
+
+	if diskAttached() {
+		rsp.ErrRsp(c, -6, "detach the virtual disk before changing the USB identity")
+		return
+	}
 
 	// get_boot files live on a FAT partition without a journal; make the new
 	// identity survive a power cut immediately after the request.
