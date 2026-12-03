@@ -39,6 +39,7 @@ template<typename... T> void ignore(T...) {}
 #define kvm_wifi_state_disp ignore
 #define kvm_usb_state_disp ignore
 #define kvm_hdmi_state_disp ignore
+#define kvm_hdmi_disp ignore
 #define kvm_fps_disp ignore
 #define kvm_res_disp ignore
 #define kvm_type_disp ignore

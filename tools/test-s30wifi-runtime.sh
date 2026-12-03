@@ -46,7 +46,8 @@ new_case() {
     DHCP_PID=$RUN_DIR/udhcpc.wlan0.pid
     CALL_LOG=$CASE_DIR/calls.log
     BIN_DIR=$CASE_DIR/bin
-    mkdir -p "$BOOT_DIR" "$ETC_DIR" "$KVM_DIR" "$BIN_DIR"
+    SYSFS_NET=$CASE_DIR/sysfs/net
+    mkdir -p "$BOOT_DIR" "$ETC_DIR" "$KVM_DIR" "$BIN_DIR" "$SYSFS_NET/wlan0"
     printf 'test-device-uid\n' > "$UID_FILE"
     : > "$CALL_LOG"
 
@@ -64,6 +65,9 @@ EOF
         cat > "$BIN_DIR/$command" <<EOF
 #!/bin/sh
 printf '%s args=%s\n' '$command' "\$*" >> "\$CALL_LOG"
+if [ '$command' = udhcpc ] && [ "\$1" = --help ]; then
+    echo "Usage: udhcpc [-S] ..." >&2
+fi
 exit 0
 EOF
         chmod +x "$BIN_DIR/$command"
@@ -81,6 +85,7 @@ run_action() (
     export NANOKVM_WIFI_AP_FLAG="$AP_FLAG"
     export NANOKVM_WIFI_UID_FILE="$UID_FILE"
     export NANOKVM_WIFI_DHCP_PID="$DHCP_PID"
+    export NANOKVM_SYSFS_NET="$SYSFS_NET"
     export NANOKVM_WPA_PASSPHRASE="$BIN_DIR/wpa_passphrase"
     export NANOKVM_WPA_SUPPLICANT="$BIN_DIR/wpa_supplicant"
     export NANOKVM_UDHCPC="$BIN_DIR/udhcpc"
@@ -122,7 +127,7 @@ assert_not_contains '#psk=' "$RUN_DIR/wpa_supplicant.conf"
 assert_not_contains 'secret123' "$RUN_DIR/wpa_supplicant.conf"
 assert_contains 'wpa_passphrase args=Office WiFi stdin=secret123' "$CALL_LOG"
 assert_contains "wpa_supplicant args=-B -i wlan0 -c $RUN_DIR/wpa_supplicant.conf" "$CALL_LOG"
-assert_contains "udhcpc args=-i wlan0 -t 10 -T 1 -A 5 -b -p $DHCP_PID" "$CALL_LOG"
+assert_contains "udhcpc args=-S -i wlan0 -t 10 -T 1 -A 5 -b -p $DHCP_PID" "$CALL_LOG"
 
 # A static Wi-Fi configuration suppresses the DHCP client only.
 new_case nodhcp

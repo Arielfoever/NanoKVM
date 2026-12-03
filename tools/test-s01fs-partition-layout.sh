@@ -69,7 +69,7 @@ new_case official_image
 printf '32769\n' > "$START_FILE"
 printf '3145728\n' > "$SIZE_FILE"
 run_create
-assert_line '-s /dev/testdisk unit s mkpart primary 3180544s 100%' "$PARTED_LOG"
+assert_line '-s /dev/testdisk unit s mkpart primary ntfs 3180544s 100%' "$PARTED_LOG"
 
 # Existing cards whose root was already enlarged keep that layout. The data
 # start follows the live p2 end instead of overlapping or shrinking it.
@@ -77,14 +77,14 @@ new_case legacy_8gb_root
 printf '32769\n' > "$START_FILE"
 printf '15967232\n' > "$SIZE_FILE"
 run_create
-assert_line '-s /dev/testdisk unit s mkpart primary 16001024s 100%' "$PARTED_LOG"
+assert_line '-s /dev/testdisk unit s mkpart primary ntfs 16001024s 100%' "$PARTED_LOG"
 
 # Already aligned geometry does not gain an unnecessary extra alignment unit.
 new_case aligned_end
 printf '2048\n' > "$START_FILE"
 printf '2048\n' > "$SIZE_FILE"
 run_create
-assert_line '-s /dev/testdisk unit s mkpart primary 4096s 100%' "$PARTED_LOG"
+assert_line '-s /dev/testdisk unit s mkpart primary ntfs 4096s 100%' "$PARTED_LOG"
 
 # Invalid geometry fails before invoking parted.
 new_case invalid_start
@@ -113,6 +113,6 @@ printf '32769\n' > "$START_FILE"
 printf '3145728\n' > "$SIZE_FILE"
 PARTED_RESULT=1
 if run_create; then fail 'parted failure was ignored'; fi
-assert_line '-s /dev/testdisk unit s mkpart primary 3180544s 100%' "$PARTED_LOG"
+assert_line '-s /dev/testdisk unit s mkpart primary ntfs 3180544s 100%' "$PARTED_LOG"
 
 echo 'S01fs partition-layout tests passed'
