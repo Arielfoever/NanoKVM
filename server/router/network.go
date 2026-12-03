@@ -28,4 +28,6 @@ func networkRouter(r *gin.Engine) {
 	network.POST("/network/wifi/disconnect", service.DisconnectWifi) // disconnect Wi-Fi
 	network.GET("/network/dns", service.GetDNS)                      // get DNS configuration
 	network.POST("/network/dns", service.SetDNS)                     // set DNS configuration
+	network.GET("/network/ethernet", service.GetEthernet)            // get Ethernet IPv4 configuration
+	network.POST("/network/ethernet", service.SetEthernet)           // set Ethernet IPv4 configuration
 }
