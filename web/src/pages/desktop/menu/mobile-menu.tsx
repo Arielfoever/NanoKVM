@@ -20,6 +20,8 @@ import { Keyboard } from './keyboard';
 import { Mouse } from './mouse';
 import { Picoclaw } from './picoclaw';
 import { Power } from './power';
+import { Reboot } from './reboot';
+import { Recorder } from './recorder';
 import { Screen } from './screen';
 import { Script } from './script';
 import { Settings } from './settings';
@@ -139,6 +141,11 @@ export const MobileMenu = () => {
               <Power />
             </Action>
           )}
+          {hasPermission('device') && enabled('reboot') && (
+            <Action label={t('reboot.title')}>
+              <Reboot />
+            </Action>
+          )}
           <Action label={t('settings.title')}>
             <Settings />
           </Action>
@@ -194,6 +201,11 @@ export const MobileMenu = () => {
             {hasPermission('ai') && enabled('picoclaw') && (
               <Action label={t('menu.ai')}>
                 <Picoclaw />
+              </Action>
+            )}
+            {enabled('recorder') && 'showSaveFilePicker' in window && (
+              <Action label={t('recorder.title')}>
+                <Recorder />
               </Action>
             )}
             {enabled('fullscreen') && (
