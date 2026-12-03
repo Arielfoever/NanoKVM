@@ -106,9 +106,9 @@ func vmRouter(r *gin.Engine) {
 	base.GET("/vm/web-title", service.GetWebTitle)    // Get web title
 	device.POST("/vm/web-title", service.SetWebTitle) // Set web title
 
-	base.GET("/vm/services", service.GetServices)              // get service toggle states (read-only)
-	device.POST("/vm/service/enable", service.EnableService)   // enable a service
-	device.POST("/vm/service/disable", service.DisableService) // disable a service
+	base.GET("/vm/services", service.GetServices)            // get service toggle states (read-only)
+	base.POST("/vm/service/enable", service.EnableService)   // enable a service (per-service grant checked in the handler)
+	base.POST("/vm/service/disable", service.DisableService) // disable a service
 
 	device.GET("/vm/mdns", service.GetMdnsState)         // get mDNS state
 	device.POST("/vm/mdns/enable", service.EnableMdns)   // enable mDNS

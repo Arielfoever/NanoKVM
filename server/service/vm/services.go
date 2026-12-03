@@ -5,6 +5,8 @@ import (
 	"os"
 	"os/exec"
 
+	"NanoKVM-Server/authn"
+	"NanoKVM-Server/middleware"
 	"NanoKVM-Server/proto"
 
 	"github.com/gin-gonic/gin"
@@ -18,6 +20,15 @@ import (
 type service struct {
 	flag   string // enable flag file (presence = enabled)
 	script string // init script name (resolved under /etc/init.d or /kvmapp/system/init.d)
+}
+
+// servicePermission maps a service to the feature grant its toggle needs. The
+// read-only state endpoint is open to every authenticated account (the menu
+// uses it), but changing a service stays in its own permission domain.
+var servicePermission = map[string]authn.Permission{
+	"ssdpd":    authn.PermNetwork,
+	"dnsmasq":  authn.PermNetwork,
+	"picoclaw": authn.PermAi,
 }
 
 var services = map[string]service{
@@ -72,6 +83,14 @@ func (s *Service) setService(c *gin.Context, enabled bool) {
 	if !ok {
 		rsp.ErrRsp(c, -2, "unknown service")
 		return
+	}
+
+	if permission, needsGrant := servicePermission[req.Service]; needsGrant {
+		principal, authenticated := middleware.CurrentPrincipal(c)
+		if !authenticated || !principal.Has(permission) {
+			rsp.ErrRsp(c, -4, "forbidden")
+			return
+		}
 	}
 
 	if enabled {
