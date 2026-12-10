@@ -17,6 +17,7 @@ let reportedFrameWidth = 0;
 let reportedFrameHeight = 0;
 
 const maxQueuedFrames = 1;
+const maxFrameDimension = 4096;
 const maxReconnectDelayMs = 5_000;
 const frameAckMessage = 2;
 const streamResyncMessage = 3;
@@ -308,16 +309,35 @@ function renderFrame(frame: VideoFrame) {
     return;
   }
 
+  const width = frame.displayWidth;
+  const height = frame.displayHeight;
+  // A damaged SPS can advertise a size far beyond the capture pipeline. Sizing
+  // the canvas to it would make the browser allocate that much backing store
+  // per frame, so drop it and ask the server for a clean key frame instead.
+  if (
+    !Number.isFinite(width) ||
+    !Number.isFinite(height) ||
+    width <= 0 ||
+    height <= 0 ||
+    width > maxFrameDimension ||
+    height > maxFrameDimension
+  ) {
+    frame.close();
+    requestStreamResync();
+    resetDecoder();
+    return;
+  }
+
   try {
-    if (canvas.width !== frame.displayWidth || canvas.height !== frame.displayHeight) {
-      canvas.width = frame.displayWidth;
-      canvas.height = frame.displayHeight;
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width;
+      canvas.height = height;
     }
     ctx.drawImage(frame, 0, 0, canvas.width, canvas.height);
 
-    if (reportedFrameWidth !== frame.displayWidth || reportedFrameHeight !== frame.displayHeight) {
-      reportedFrameWidth = frame.displayWidth;
-      reportedFrameHeight = frame.displayHeight;
+    if (reportedFrameWidth !== width || reportedFrameHeight !== height) {
+      reportedFrameWidth = width;
+      reportedFrameHeight = height;
       self.postMessage({
         type: 'frame-size',
         width: reportedFrameWidth,

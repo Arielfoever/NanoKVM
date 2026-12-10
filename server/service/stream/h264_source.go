@@ -3,6 +3,7 @@ package stream
 import (
 	"NanoKVM-Server/common"
 	"sync"
+	"sync/atomic"
 	"time"
 )
 
@@ -13,10 +14,12 @@ type H264Frame struct {
 }
 
 type H264Subscription struct {
-	source *H264Source
-	frames chan H264Frame
-	done   chan struct{}
-	once   sync.Once
+	source             *H264Source
+	frames             chan H264Frame
+	done               chan struct{}
+	closed             atomic.Bool
+	once               sync.Once
+	waitingForKeyframe bool
 }
 
 type H264Source struct {
@@ -36,7 +39,7 @@ func SubscribeH264() *H264Subscription {
 func (s *H264Source) subscribe() *H264Subscription {
 	subscription := &H264Subscription{
 		source: s,
-		frames: make(chan H264Frame),
+		frames: make(chan H264Frame, 4),
 		done:   make(chan struct{}),
 	}
 
@@ -72,6 +75,7 @@ func (s *H264Subscription) Next() (H264Frame, bool) {
 
 func (s *H264Subscription) Close() {
 	s.once.Do(func() {
+		s.closed.Store(true)
 		close(s.done)
 		s.source.remove(s)
 	})
@@ -137,15 +141,50 @@ func (s *H264Source) snapshot() []*H264Subscription {
 }
 
 func (s *H264Subscription) send(frame H264Frame) bool {
-	select {
-	case <-s.done:
+	if s.closed.Load() {
 		return false
-	default:
 	}
+
+	// A subscriber that fell behind is served from the next keyframe. Dropping
+	// here keeps the shared capture loop from blocking on one slow viewer; the
+	// alternative stalls every other subscriber and the encoder behind it.
+	if s.waitingForKeyframe {
+		if frame.Result != 3 {
+			return false
+		}
+		s.clearFrames()
+		s.waitingForKeyframe = false
+	}
+
 	select {
 	case s.frames <- frame:
 		return true
 	case <-s.done:
 		return false
+	default:
+	}
+
+	s.waitingForKeyframe = true
+	s.clearFrames()
+	if frame.Result != 3 {
+		return false
+	}
+
+	s.waitingForKeyframe = false
+	select {
+	case s.frames <- frame:
+		return true
+	case <-s.done:
+		return false
+	}
+}
+
+func (s *H264Subscription) clearFrames() {
+	for {
+		select {
+		case <-s.frames:
+		default:
+			return
+		}
 	}
 }
